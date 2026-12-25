@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>K‑Means Clustering · Model Fieldnotes</title>
+  <meta name="description" content="Partitional clustering – algorithm, choosing K, and practice on MovieLens data.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="16">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 16 / 34</p>
+      <h1>K‑Means Clustering</h1>
+      <p>Partitional clustering – algorithm, choosing K, and practice on MovieLens data.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="16" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/ml-100k/u.data</code><span><a href="../MLCourse/ml-100k/u.data" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/ml-100k/u.data" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/KMeans.ipynb</code><span><a href="../MLCourse/KMeans.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/KMeans.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/CovarianceCorrelation.ipynb</code><span><a href="../MLCourse/CovarianceCorrelation.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/CovarianceCorrelation.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/ml-100k/u.item</code><span><a href="../MLCourse/ml-100k/u.item" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/ml-100k/u.item" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 90‑95)</strong></p>
+<ul>
+<li><strong>K‑means</strong> partitions n points into K clusters by minimising the within‑cluster sum of squares (WCSS).
+</li>
+<li><strong>Algorithm</strong>: initialise centroids (random or K-means++), assign points to nearest centroid, recompute centroids, repeat until convergence.
+</li>
+<li><strong>Choosing K</strong>: Elbow method (plot WCSS vs. K), Silhouette score, Gap statistic.
+</li>
+<li>Output: cluster labels and final centroid coordinates.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load <code>MLCourse/ml-100k/u.data</code> (user‑movie rating matrix) and construct a user‑item rating table.
+</li>
+<li>Standardise the features (zero mean, unit variance).
+</li>
+<li>Use <code>sklearn.cluster.KMeans</code> with <code>n_init=&#x27;auto&#x27;</code> and plot the Elbow curve (WCSS for K = 1‑10).
+</li>
+<li>Pick the &quot;elbow&quot; K and assign each user a cluster label.
+</li>
+<li>Optionally evaluate clusters by examining average ratings per cluster.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/KMeans.ipynb</code> – 8 cells with guided clustering.
+</li>
+<li><code>MLCourse/CovarianceCorrelation.ipynb</code> – briefly shows distance metrics.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>MLCourse/ml-100k/u.data</code>
+</li>
+<li><code>MLCourse/ml-100k/u.item</code> (movie titles for interpretation)
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Load <code>ml-100k/u.data</code>, create a user‑item matrix, standardise, and run KMeans with K=3. Show the cluster labels for the first 5 users.</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> K‑means requires:</p>
+<p>A) Categorical data</p>
+<p>B) Numeric data only</p>
+<p>C) Text data</p>
+<p>D) Image data</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> The &quot;elbow method&quot; plots:</p>
+<p>A) Accuracy vs. K</p>
+<p>B) WCSS (Within‑Cluster Sum of Squares) vs. K</p>
+<p>C) Precision vs. Recall</p>
+<p>D) Loss vs. Epochs</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>K‑means partitions data into K clusters by minimising WCSS.
+</li>
+<li>The elbow (or Silhouette) helps choose K objectively.
+</li>
+<li>K‑means is not suitable for categorical data; use K‑modes or other variants.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="16">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> K‑means requires:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Categorical data</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Numeric data only</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Text data</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Image data</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> The &quot;elbow method&quot; plots:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>Accuracy vs. K</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>WCSS (Within‑Cluster Sum of Squares) vs. K</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>Precision vs. Recall</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>Loss vs. Epochs</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="15-k-fold-cross-validation.htm"><span>Previous</span><strong>15 · K‑Fold Cross‑Validation</strong></a><a class="chapter-nav next" href="17-decision-trees.htm"><span>Next</span><strong>17 · Decision Trees</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

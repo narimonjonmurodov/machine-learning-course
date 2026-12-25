@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Standard Deviation &amp; Variance · Model Fieldnotes</title>
+  <meta name="description" content="Measures of spread – formulas, intuition, and practice with NumPy/Pandas on real data.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="5">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 05 / 34</p>
+      <h1>Standard Deviation &amp; Variance</h1>
+      <p>Measures of spread – formulas, intuition, and practice with NumPy/Pandas on real data.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="5" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/PastHires.csv</code><span><a href="../MLCourse/PastHires.csv" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/PastHires.csv" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/StdDevVariance.ipynb</code><span><a href="../MLCourse/StdDevVariance.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/StdDevVariance.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/Python101.ipynb</code><span><a href="../MLCourse/Python101.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Python101.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 17‑18)</strong></p>
+<ul>
+<li><strong>Variance</strong> – average of squared deviations from the mean; units².
+</li>
+<li><strong>Standard Deviation</strong> – square root of variance; same units as the original data.
+</li>
+<li>Why both matter: variance for mathematical work, std‑dev for interpretation.
+</li>
+<li>Population vs. sample formulas (ddof=1).
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load <code>MLCourse/PastHires.csv</code> into Pandas.
+</li>
+<li>Compute the variance and standard deviation of &quot;Years Experience&quot;.
+</li>
+<li>Compare the result for the full dataset vs. a random 70 % subsample – discuss why they differ.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/StdDevVariance.ipynb</code> – 7 cells with guided exercises.
+</li>
+<li><code>MLCourse/Python101.ipynb</code> – early NumPy intro.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>MLCourse/PastHires.csv</code>
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Given the dataset <code>[4, 8, 6, 5, 3]</code>:</p>
+<ul>
+<li>Compute the population variance and standard deviation.
+</li>
+<li>Compute the sample variance and standard deviation (use ddof=1).
+</li>
+</ul>
+<p>*Population: var≈5.7, std≈2.39; Sample: var≈7.0, std≈2.65*</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> What does <code>ddof=1</code> stand for in <code>np.std(data, ddof=1)</code>?</p>
+<p>A) Degree of freedom – 1</p>
+<p>B) Delta degree of freedom</p>
+<p>C) Data set size minus 1</p>
+<p>D) Default deviation offset</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: A</strong> – it corrects the bias in the variance estimate for a sample.</div></details>
+<p><strong>Q2:</strong> Which of the following statements is <strong>false</strong>?</p>
+<p>A) Standard deviation is the square root of variance.</p>
+<p>B) Variance has the same units as the data.</p>
+<p>C) A larger variance means the data is more spread out.</p>
+<p>D) Population variance uses ddof=1.</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: D</strong> – population variance uses ddof=0 (or divides by N).</div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>Variance units are squared; standard deviation returns to the original units.
+</li>
+<li>Always specify <code>ddof=1</code> when working with a sample to get an unbiased estimate.
+</li>
+<li>A small std‑dev means data points cluster close to the mean; a large one means they’re spread out.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="5">
+              
+              <fieldset class="quiz-question" data-answer="A">
+                <legend><span>01</span> What does <code>ddof=1</code> stand for in <code>np.std(data, ddof=1)</code>?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Degree of freedom – 1</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Delta degree of freedom</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Data set size minus 1</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Default deviation offset</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="D">
+                <legend><span>02</span> Which of the following statements is <strong>false</strong>?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>Standard deviation is the square root of variance.</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>Variance has the same units as the data.</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>A larger variance means the data is more spread out.</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>Population variance uses ddof=1.</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="04-mean-median-mode.htm"><span>Previous</span><strong>04 · Mean, Median &amp; Mode</strong></a><a class="chapter-nav next" href="06-histograms.htm"><span>Next</span><strong>06 · Histograms</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

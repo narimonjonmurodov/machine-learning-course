@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Probability Density Functions · Model Fieldnotes</title>
+  <meta name="description" content="Continuous distributions – PDF, CDF, and practice with scipy and notebook exercises.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="7">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 07 / 34</p>
+      <h1>Probability Density Functions</h1>
+      <p>Continuous distributions – PDF, CDF, and practice with scipy and notebook exercises.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="7" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/Distributions.ipynb</code><span><a href="../MLCourse/Distributions.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Distributions.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/Moments.ipynb</code><span><a href="../MLCourse/Moments.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Moments.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 24‑25)</strong></p>
+<ul>
+<li>A <strong>Probability Density Function (PDF)</strong> describes the likelihood of a continuous random variable taking a given value.
+</li>
+<li>The total area under a PDF curve = 1.
+</li>
+<li>Common distributions: Normal (Gaussian), Uniform, Exponential.
+</li>
+<li>Relationship between PDF and CDF (Cumulative Distribution Function).
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Import <code>scipy.stats</code> as <code>st</code>.
+</li>
+<li>Create a standard normal PDF: <code>x = np.linspace(-3,3,100); y = st.norm.pdf(x)</code>.
+</li>
+<li>Plot with Matplotlib Seaborn: <code>sns.lineplot(x=x, y=y)</code>.
+</li>
+<li>Shade the area between -1 and 1 to illustrate the 68‑95‑99.7 rule.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/Distributions.ipynb</code> – 18 cells exploring discrete and continuous distributions.
+</li>
+<li><code>MLCourse/Moments.ipynb</code> – links PDF shape to skew/kurtosis.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li>None required for the core concept, but later you’ll apply it to <code>mammographic_masses.data.txt</code>.
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Using <code>scipy.stats.norm</code>, compute the probability that a standard normal variable is less than 1.96 (i.e., <code>cdf(1.96)</code>). What value do you get?</p>
+<p>*Expected: ≈0.975*</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> The total area under a PDF curve is always:</p>
+<p>A) 0</p>
+<p>B) 1</p>
+<p>C) infinity</p>
+<p>D) depends on the distribution</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> Which of the following <strong>is</strong> a continuous distribution?</p>
+<p>A) Binomial</p>
+<p>B) Poisson</p>
+<p>C) Normal</p>
+<p>D) Hypergeometric</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: C</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>A PDF can take values greater than 1; only the integral over the whole space must be 1.
+</li>
+<li>The CDF at a point gives the probability that the variable is ≤ that point.
+</li>
+<li>The 68‑95‑99.7 rule: ~68% within ±1σ, ~95% within ±2σ, ~99.7% within ±3σ for a normal distribution.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="7">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> The total area under a PDF curve is always:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>0</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>1</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>infinity</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>depends on the distribution</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="C">
+                <legend><span>02</span> Which of the following <strong>is</strong> a continuous distribution?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>Binomial</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>Poisson</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>Normal</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>Hypergeometric</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="06-histograms.htm"><span>Previous</span><strong>06 · Histograms</strong></a><a class="chapter-nav next" href="08-percentiles-moments.htm"><span>Next</span><strong>08 · Percentiles &amp; Moments</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

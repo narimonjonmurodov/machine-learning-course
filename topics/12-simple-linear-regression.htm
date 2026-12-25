@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Simple Linear Regression · Model Fieldnotes</title>
+  <meta name="description" content="Least‑squares line, R², residuals – theory from slides plus Python notebook practice.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="12">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 12 / 34</p>
+      <h1>Simple Linear Regression</h1>
+      <p>Least‑squares line, R², residuals – theory from slides plus Python notebook practice.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="12" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/LinearRegression.ipynb</code><span><a href="../MLCourse/LinearRegression.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/LinearRegression.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/Python101.ipynb</code><span><a href="../MLCourse/Python101.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Python101.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/regression.txt</code><span><a href="../MLCourse/regression.txt" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/regression.txt" target="_blank" rel="noopener">View on GitHub</a></span></li><li class="resource-unavailable">A source asset was intentionally withheld from this public bundle.</li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 55‑63)</strong></p>
+<ul>
+<li>The <strong>simple linear regression</strong> model: \( y = \beta_0 + \beta_1 x + \varepsilon \).
+</li>
+<li><strong>Least‑squares</strong> estimate: minimise \( \sum_{i=1}^n (y_i - \hat y_i)^2 \).
+</li>
+<li>slope \( \hat\beta_1 = \frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum (x_i-\bar x)^2} \), intercept \( \hat\beta_0 = \bar y - \hat\beta_1\bar x \).
+</li>
+<li><strong>R²</strong> – proportion of variance in y explained by x: \( R^2 = 1 - \frac{SS_{res}}{SS_{tot}} \).
+</li>
+<li><strong>Residuals</strong> – \( e_i = y_i - \hat y_i \); examine patterns for model inadequacy.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load <code>salary dataset (intentionally withheld)</code> (TSV with columns &quot;Years Experience&quot; and &quot;Salary&quot;).
+</li>
+<li>Use <code>numpy</code> to compute \( \hat\beta_1, \hat\beta_0 \) manually.
+</li>
+<li>Plot the data points and the fitted line with <code>matplotlib</code> or <code>seaborn</code>.
+</li>
+<li>Compute \( R^2 \) using <code>sklearn.metrics.r2_score</code>.
+</li>
+<li>Print the residuals and look for any systematic pattern.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/LinearRegression.ipynb</code> – 12 cells with guided least‑squares and R² calculations.
+</li>
+<li><code>MLCourse/Python101.ipynb</code> – early NumPy refresher.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>salary dataset (intentionally withheld)</code>
+</li>
+<li><code>MLCourse/regression.txt</code> (for verification of coefficients)
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Given the data points <code>(x, y) = [(1,2), (2,3), (3,5), (4,4), (5,6)]</code>:</p>
+<ul>
+<li>Compute the least‑squares slope and intercept manually.
+</li>
+<li>Plot the points and the fitted line.
+</li>
+</ul>
+<p>*Slope ≈ 0.9, Intercept ≈ 1.4*</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> In the model \( y = \beta_0 + \beta_1 x + \varepsilon \), \( \beta_1 \) represents:</p>
+<p>A) The predicted value of y when x = 0</p>
+<p>B) The change in y for a one‑unit increase in x</p>
+<p>C) The total error term</p>
+<p>D) The coefficient of determination</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> R² = 0.85 means:</p>
+<p>A) 85% of the y variance is explained by the model</p>
+<p>B) The model predicts 85% of the y values correctly</p>
+<p>C) The slope is 85%</p>
+<p>D) The residuals are 85% of the total sum of squares</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: A</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>\( \hat\beta_1 \) = covariance(x,y) / variance(x); \( \hat\beta_0 \) = \(\bar y - \hat\beta_1\bar x\).
+</li>
+<li>R² ranges from 0 (no explanatory power) to 1 (perfect fit).
+</li>
+<li>Always plot residuals; patterns indicate missing variables or nonlinearities.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="12">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> In the model \( y = \beta_0 + \beta_1 x + \varepsilon \), \( \beta_1 \) represents:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>The predicted value of y when x = 0</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>The change in y for a one‑unit increase in x</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>The total error term</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>The coefficient of determination</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="A">
+                <legend><span>02</span> R² = 0.85 means:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>85% of the y variance is explained by the model</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>The model predicts 85% of the y values correctly</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>The slope is 85%</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>The residuals are 85% of the total sum of squares</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="11-bayes-theorem.htm"><span>Previous</span><strong>11 · Bayes’ Theorem</strong></a><a class="chapter-nav next" href="13-polynomial-regression.htm"><span>Next</span><strong>13 · Polynomial Regression</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

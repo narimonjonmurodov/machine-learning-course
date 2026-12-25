@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Percentiles &amp; Moments · Model Fieldnotes</title>
+  <meta name="description" content="Percentiles, quartiles, skewness, kurtosis – formulas and notebook practice.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="8">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 08 / 34</p>
+      <h1>Percentiles &amp; Moments</h1>
+      <p>Percentiles, quartiles, skewness, kurtosis – formulas and notebook practice.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="8" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/mammographic_masses.data.txt</code><span><a href="../MLCourse/mammographic_masses.data.txt" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/mammographic_masses.data.txt" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/Moments.ipynb</code><span><a href="../MLCourse/Moments.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Moments.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/Percentiles.ipynb</code><span><a href="../MLCourse/Percentiles.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Percentiles.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 29‑36)</strong></p>
+<ul>
+<li><strong>Percentile</strong> – value below which x % of observations fall (e.g., median = 50th percentile).
+</li>
+<li><strong>Quartiles</strong> – 25th, 50th, 75th percentiles; inter‑quartile range (IQR = Q3‑Q1).
+</li>
+<li><strong>Moments</strong>:
+<ul>
+<li>1st moment = mean.
+</li>
+<li>2nd central moment = variance.
+</li>
+<li>3rd standardized moment = skewness (asymmetry).
+</li>
+<li>4th standardized moment = kurtosis (tailedness).
+</li>
+</ul>
+</li>
+<li>How moments relate to PDF shape (symmetry vs. tails).
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load <code>MLCourse/mammographic_masses.data.txt</code>.
+</li>
+<li>Use <code>np.percentile(data, [25,50,75])</code> to compute quartiles.
+</li>
+<li>Compute skewness (<code>stats.skew</code>) and kurtosis (<code>stats.kurtosis</code>) and interpret: positive skew → right‑tail heavy; kurtosis &gt; 3 → heavier tails than normal.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/Moments.ipynb</code> – 14 cells on moments, skew, kurtosis.
+</li>
+<li><code>MLCourse/Percentiles.ipynb</code> – 8 cells with percentile exercises.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>MLCourse/mammographic_masses.data.txt</code>
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Given the sorted list <code>[12, 15, 18, 22, 24, 28, 30, 35, 40]</code>:</p>
+<ul>
+<li>Find the median, Q1, Q3, and IQR.
+</li>
+<li>If a new value <code>100</code> is added, how do Q1 and Q3 change?
+</li>
+</ul>
+<p>*Median=24, Q1=18, Q3=35, IQR=17; Q1 stays 18, Q3 becomes (35+100)/2=67.5 (or interpolated).*</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> The <strong>50th percentile</strong> is also called the:</p>
+<p>A) Mean</p>
+<p>B) Median</p>
+<p>C) Mode</p>
+<p>D) Range</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> <strong>Skewness</strong> measures:</p>
+<p>A) The spread of the data</p>
+<p>B) The asymmetry of the distribution</p>
+<p>C) The peakedness of the distribution</p>
+<p>D) The number of modes</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>IQR is robust to outliers; use it for skewed data.
+</li>
+<li>Positive skew: right tail is longer; negative skew: left tail is longer.
+</li>
+<li>Kurtosis &gt; 3 indicates heavier tails than a normal distribution; &lt; 3 indicates lighter tails.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="8">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> The <strong>50th percentile</strong> is also called the:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Mean</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Median</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Mode</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Range</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> <strong>Skewness</strong> measures:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>The spread of the data</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>The asymmetry of the distribution</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>The peakedness of the distribution</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>The number of modes</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="07-probability-density.htm"><span>Previous</span><strong>07 · Probability Density Functions</strong></a><a class="chapter-nav next" href="09-covariance-correlation.htm"><span>Next</span><strong>09 · Covariance &amp; Correlation</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

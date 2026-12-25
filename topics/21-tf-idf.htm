@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>TF‑IDF &amp; Information Retrieval · Model Fieldnotes</title>
+  <meta name="description" content="Term‑frequency × inverse‑document‑frequency, document similarity, and practice on a small TSV.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="21">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 21 / 34</p>
+      <h1>TF‑IDF &amp; Information Retrieval</h1>
+      <p>Term‑frequency × inverse‑document‑frequency, document similarity, and practice on a small TSV.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="21" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/TopPages.ipynb</code><span><a href="../MLCourse/TopPages.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/TopPages.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/TF-IDF.py</code><span><a href="../MLCourse/TF-IDF.py" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/TF-IDF.py" target="_blank" rel="noopener">View on GitHub</a></span></li><li class="resource-unavailable">A source asset was intentionally withheld from this public bundle.</li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 241‑248)</strong></p>
+<ul>
+<li><strong>Term Frequency (TF)</strong> – how often a term appears in a document: \( tf_{t,d} = \frac{c_{t,d}}{\sum_{t&#x27;} c_{t&#x27;,d}} \).
+</li>
+<li><strong>Inverse Document Frequency (IDF)</strong> – penalises terms that appear in many documents: \( idf_t = \log\frac{N}{1 + df_t} \), where N = total documents, \(df_t\) = document frequency.
+</li>
+<li><strong>TF‑IDF</strong> – element‑wise product: \( tfidf_{t,d} = tf_{t,d} \times idf_t \).
+</li>
+<li><strong>Cosine similarity</strong> between two document vectors measures how similar they are irrespective of magnitude.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load <code>salary dataset (intentionally withheld)</code> (treat each row as a &quot;document&quot; of text tokens).
+</li>
+<li>Use <code>sklearn.feature_extraction.text.TfidfVectorizer</code> to compute the TF‑IDF matrix.
+</li>
+<li>Compute the cosine similarity matrix (<code>sklearn.metrics.pairwise.cosine_similarity</code>).
+</li>
+<li>Print the top‑5 most similar document pairs.
+</li>
+<li>(Optional) Inspect the vocabulary and IDF weights to understand which terms are discriminative.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/TopPages.ipynb</code> – 23 cells with TF‑IDF exercises.
+</li>
+<li><code>MLCourse/TF-IDF.py</code> – standalone script demo.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>salary dataset (intentionally withheld)</code>
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Run <code>TfidfVectorizer</code> on <code>subset-small.tsv</code> and output the shape of the TF‑IDF matrix. Then compute cosine similarity between the first and last document and report the value.</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> TF‑IDF weighting serves to:</p>
+<p>A) Increase the frequency of common words</p>
+<p>B) Decrease the weight of terms that appear in many documents</p>
+<p>C) Normalise all documents to unit length</p>
+<p>D) Convert text to binary values</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> Cosine similarity between two vectors ranges from:</p>
+<p>A) 0 to 1</p>
+<p>B) –1 to 1</p>
+<p>C) –∞ to ∞</p>
+<p>D) 0 to ∞</p>
+<p>&lt;details&gt;&lt;summary&gt;Click to reveal the answer&lt;/summary&gt;&lt;strong&gt;Answer: B&lt;/strong&gt; – –1 means opposite direction, 1 means identical direction, 0 means orthogonal.</p>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>TF‑IDF transforms a text corpus into a numeric matrix ready for ML models.
+</li>
+<li>Cosine similarity is preferred over Euclidean distance for text because it ignores document length.
+</li>
+<li>IDF penalises &quot;stop‑words&quot; like &quot;the&quot;, &quot;a&quot;, &quot;an&quot; that appear in almost every document.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="21">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> TF‑IDF weighting serves to:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Increase the frequency of common words</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Decrease the weight of terms that appear in many documents</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Normalise all documents to unit length</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Convert text to binary values</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> Cosine similarity between two vectors ranges from:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>0 to 1</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>–1 to 1</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>–∞ to ∞</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>0 to ∞</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="20-recommender-systems.htm"><span>Previous</span><strong>20 · Recommender Systems</strong></a><a class="chapter-nav next" href="22-spark-intro.htm"><span>Next</span><strong>22 · Spark Introduction</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

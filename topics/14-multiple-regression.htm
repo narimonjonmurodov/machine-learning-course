@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Multiple Regression · Model Fieldnotes</title>
+  <meta name="description" content="Multiple predictors, interpretation of coefficients, and practice on the voting dataset.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="14">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 14 / 34</p>
+      <h1>Multiple Regression</h1>
+      <p>Multiple predictors, interpretation of coefficients, and practice on the voting dataset.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="14" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/house-votes-84.data.txt</code><span><a href="../MLCourse/house-votes-84.data.txt" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/house-votes-84.data.txt" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/MultipleRegression.ipynb</code><span><a href="../MLCourse/MultipleRegression.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/MultipleRegression.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/LinearRegression.ipynb</code><span><a href="../MLCourse/LinearRegression.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/LinearRegression.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li class="resource-unavailable">A source asset was intentionally withheld from this public bundle.</li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 72‑85)</strong></p>
+<ul>
+<li>Model: \( y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_p x_p + \varepsilon \).
+</li>
+<li>Each \( \beta_j \) is the change in y for a one‑unit increase in \( x_j \) <strong>holding all other predictors fixed</strong>.
+</li>
+<li><strong>Multicollinearity</strong> – when predictors are highly correlated; inflates variance of coefficients.
+</li>
+<li><strong>Adjusted R²</strong> penalises adding useless predictors.
+</li>
+<li><strong>F‑test</strong> for overall model significance.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load <code>MLCourse/house-votes-84.data.txt</code> (binary/categorical voting records).
+</li>
+<li>Encode categorical columns with one‑hot encoding (<code>pandas.get_dummies</code>).
+</li>
+<li>Fit a <code>LinearRegression</code> model to predict a chosen binary outcome (e.g., &quot;tax‑reform‑handicapped‑infants&quot;) using all other features.
+</li>
+<li>Print coefficients, note which are statistically significant (t‑test p‑value).
+</li>
+<li>Compute Adjusted R² and interpret.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/MultipleRegression.ipynb</code> – 13 cells with guided multiple‑regression on the votes dataset.
+</li>
+<li><code>MLCourse/LinearRegression.ipynb</code> – simple‑regression foundation.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>MLCourse/house-votes-84.data.txt</code>
+</li>
+<li><code>MLCourse/house-votes-84.names.txt</code> (for column descriptions)
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Load <code>MLCourse/house-votes-84.data.txt</code>, one‑hot encode all categorical columns, and fit a linear regression to predict the column &quot;handicapped-infants&quot;. Report the top 3 most positive and most negative coefficients.</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> In multiple regression, if two predictors are highly correlated, this problem is called:</p>
+<p>A) Overfitting</p>
+<p>B) Heteroscedasticity</p>
+<p>C) Multicollinearity</p>
+<p>D) Autocorrelation</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: C</strong></div></details>
+<p><strong>Q2:</strong> Adjusted R²:</p>
+<p>A) Always increases when a new predictor is added</p>
+<p>B) Always decreases when a new predictor is added</p>
+<p>C) Increases only if the new predictor improves the model more than would be expected by chance</p>
+<p>D) Equals R² for simple linear regression</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: C</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>One‑hot encode categorical predictors before fitting OLS regression.
+</li>
+<li>Multicollinearity inflates coefficient variances; check with VIF (variance inflation factor).
+</li>
+<li>Adjusted R² penalises irrelevant predictors; use it for model comparison.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="14">
+              
+              <fieldset class="quiz-question" data-answer="C">
+                <legend><span>01</span> In multiple regression, if two predictors are highly correlated, this problem is called:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Overfitting</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Heteroscedasticity</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Multicollinearity</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Autocorrelation</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="C">
+                <legend><span>02</span> Adjusted R²:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>Always increases when a new predictor is added</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>Always decreases when a new predictor is added</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>Increases only if the new predictor improves the model more than would be expected by chance</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>Equals R² for simple linear regression</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="13-polynomial-regression.htm"><span>Previous</span><strong>13 · Polynomial Regression</strong></a><a class="chapter-nav next" href="15-k-fold-cross-validation.htm"><span>Next</span><strong>15 · K‑Fold Cross‑Validation</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

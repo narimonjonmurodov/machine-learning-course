@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Bayes’ Theorem · Model Fieldnotes</title>
+  <meta name="description" content="Naïve Bayes classifier – theory, spam‑filter example, and notebook practice.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="11">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 11 / 34</p>
+      <h1>Bayes’ Theorem</h1>
+      <p>Naïve Bayes classifier – theory, spam‑filter example, and notebook practice.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="11" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/NaiveBayes.ipynb</code><span><a href="../MLCourse/NaiveBayes.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/NaiveBayes.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/ConditionalProbabilityExercise.ipynb</code><span><a href="../MLCourse/ConditionalProbabilityExercise.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/ConditionalProbabilityExercise.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li class="resource-unavailable">A source asset was intentionally withheld from this public bundle.</li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 51‑52)</strong></p>
+<ul>
+<li>Bayes’ Theorem revisited: \( P(A|B) = \frac{P(B|A)\,P(A)}{P(B)} \).
+</li>
+<li><strong>Naïve Bayes</strong> assumption: features are conditionally independent given the class.
+</li>
+<li>For a binary classification task with features \(x_1,\dots,x_n\):
+</li>
+</ul>
+<p>  \[ P(\text{class}|x_1,\dots,x_n) \propto P(\text{class}) \prod_{i=1}^n P(x_i|\text{class}) \]</p>
+<ul>
+<li><strong>Bernoulli Naïve Bayes</strong> for binary features (e.g., word present/absent in spam filtering).
+</li>
+<li><strong>Multinomial Naïve Bayes</strong> for count features (term frequencies).
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load the spam/ham email corpus (<code>source corpus (intentionally withheld)</code> and <code>source corpus (intentionally withheld)</code>).
+</li>
+<li>Convert each email to a binary vector of word counts (use <code>sklearn.feature_extraction.text.CountVectorizer</code> with <code>binary=True</code>).
+</li>
+<li>Train a <code>MultinomialNB</code> classifier and evaluate accuracy via 5‑fold cross‑validation.
+</li>
+<li>Compare with a BernoulliNB variant.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/NaiveBayes.ipynb</code> – 12 cells building a spam filter with Naïve Bayes.
+</li>
+<li><code>MLCourse/ConditionalProbabilityExercise.ipynb</code> + <code>Solution.ipynb</code> – prerequisite practice.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>source corpus (intentionally withheld)</code> (2 500 files)
+</li>
+<li><code>source corpus (intentionally withheld)</code> (500 files)
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Create a small dataset: 2 spam emails containing the word &quot;free&quot;, 2 ham emails without &quot;free&quot;. Use <code>CountVectorizer(binary=True)</code> and train <code>MultinomialNB</code>. What’s the training accuracy?</p>
+<p>*Expected: near 100 % on the tiny training set.*</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> In Naïve Bayes, the &quot;naïve&quot; assumption is that features are:</p>
+<p>A) Independent given the class</p>
+<p>B) Independent of the class</p>
+<p>C) Correlated with each other</p>
+<p>D) Normally distributed</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: A</strong></div></details>
+<p><strong>Q2:</strong> Which Naïve Bayes variant would you use for text classification with word count features?</p>
+<p>A) BernoulliNB</p>
+<p>B) MultinomialNB</p>
+<p>C) GaussianNB</p>
+<p>D) ComplementNB</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>Despite the &quot;naïve&quot; assumption, Naïve Bayes often works well for high‑dimensional text data.
+</li>
+<li>BernoulliNB is for binary features (word present/absent); MultinomialNB is for count features.
+</li>
+<li>Log‑probability summation prevents underflow when computing products of many tiny probabilities.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="11">
+              
+              <fieldset class="quiz-question" data-answer="A">
+                <legend><span>01</span> In Naïve Bayes, the &quot;naïve&quot; assumption is that features are:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Independent given the class</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Independent of the class</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Correlated with each other</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Normally distributed</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> Which Naïve Bayes variant would you use for text classification with word count features?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>BernoulliNB</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>MultinomialNB</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>GaussianNB</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>ComplementNB</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="10-conditional-probability.htm"><span>Previous</span><strong>10 · Conditional Probability</strong></a><a class="chapter-nav next" href="12-simple-linear-regression.htm"><span>Next</span><strong>12 · Simple Linear Regression</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

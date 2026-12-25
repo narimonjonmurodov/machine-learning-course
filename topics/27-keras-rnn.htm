@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Keras – RNNs · Model Fieldnotes</title>
+  <meta name="description" content="Recurrent Neural Networks with Keras – theory, sequences, and practice.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="27">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 27 / 34</p>
+      <h1>Keras – RNNs</h1>
+      <p>Recurrent Neural Networks with Keras – theory, sequences, and practice.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="27" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/Keras-RNN.ipynb</code><span><a href="../MLCourse/Keras-RNN.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Keras-RNN.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/Keras.ipynb</code><span><a href="../MLCourse/Keras.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Keras.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 314‑317)</strong></p>
+<ul>
+<li><strong>RNN</strong> processes sequences step‑by‑step, maintaining a hidden state \(h_t\) that carries information from previous steps.
+</li>
+<li><strong>Vanishing/exploding gradients</strong> – why simple RNNs struggle with long sequences.
+</li>
+<li><strong>LSTM</strong> (Long Short‑Term Memory) – gated cell that regulates information flow via input, forget, and output gates.
+</li>
+<li><strong>GRU</strong> (Gated Recurrent Unit) – simpler LSTM with two gates (reset + update).
+</li>
+<li><strong>Bidirectional</strong> RNN – processes sequence forward and backward; doubles hidden size.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load a text or time‑series dataset (or use the IMDB reviews built‑in dataset: <code>tf.keras.datasets.imdb</code>).
+</li>
+<li>Tokenise and pad sequences to a fixed length (<code>preprocessing.sequence.pad_sequences</code>).
+</li>
+<li>Build a <code>Sequential</code> model with an <code>Embedding</code> layer, an <code>LSTM</code> (or <code>GRU</code>) layer, and a <code>Dense</code> output with <code>sigmoid</code>.
+</li>
+<li>Compile with <code>binary_crossentropy</code>, <code>adam</code>, and <code>accuracy</code>.
+</li>
+<li>Train for 3‑4 epochs on the training split; monitor validation accuracy.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/Keras-RNN.ipynb</code> – 21 cells guiding an LSTM text‑classification exercise.
+</li>
+<li><code>MLCourse/Keras.ipynb</code> – basic Dense network for context.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li>IMDB reviews (built‑in) or any sequence dataset you provide.
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Load IMDB, tokenise sequences, pad to length 100, build an LSTM model, and train for 2 epochs. Report training and validation accuracy.</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> Vanishing gradients in simple RNNs occur because:</p>
+<p>A) The hidden state is too small</p>
+<p>B) Repeated multiplication of gradients through time steps can shrink them exponentially</p>
+<p>C) The output layer is too wide</p>
+<p>D) The data is not normalized</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> An LSTM gating mechanism solves the vanishing gradient problem by:</p>
+<p>A) Removing the hidden state entirely</p>
+<p>B) Controlling information flow with input/forget/output gates</p>
+<p>C) Using a linear activation only</p>
+<p>D) Increasing the learning rate</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>Simple RNNs struggle with sequences longer than ~10 time steps due to vanishing/exploding gradients.
+</li>
+<li>LSTM and GRU gated architectures maintain a constant error flow through constant error carriages (CECs).
+</li>
+<li>Bidirectional RNNs capture both past and future context; useful for sequence tagging.
+</li>
+<li>Padding sequences to a fixed length is required before feeding them to RNN/E layers.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="27">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> Vanishing gradients in simple RNNs occur because:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>The hidden state is too small</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Repeated multiplication of gradients through time steps can shrink them exponentially</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>The output layer is too wide</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>The data is not normalized</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> An LSTM gating mechanism solves the vanishing gradient problem by:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>Removing the hidden state entirely</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>Controlling information flow with input/forget/output gates</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>Using a linear activation only</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>Increasing the learning rate</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="26-keras-cnn.htm"><span>Previous</span><strong>26 · Keras – Convolutional Neural Networks</strong></a><a class="chapter-nav next" href="28-transfer-learning.htm"><span>Next</span><strong>28 · Transfer Learning</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

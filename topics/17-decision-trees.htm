@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Decision Trees · Model Fieldnotes</title>
+  <meta name="description" content="Tree‑based classification &amp; regression – theory, split criteria, and practice.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="17">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 17 / 34</p>
+      <h1>Decision Trees</h1>
+      <p>Tree‑based classification &amp; regression – theory, split criteria, and practice.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="17" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/mammographic_masses.data.txt</code><span><a href="../MLCourse/mammographic_masses.data.txt" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/mammographic_masses.data.txt" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/DecisionTree.ipynb</code><span><a href="../MLCourse/DecisionTree.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/DecisionTree.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/MeanMedianMode.ipynb</code><span><a href="../MLCourse/MeanMedianMode.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/MeanMedianMode.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 99‑107)</strong></p>
+<ul>
+<li>A <strong>decision tree</strong> recursively splits the data into subsets based on feature values that maximise information gain (classification) or minimise variance (regression).
+</li>
+<li><strong>Split criteria</strong>:
+<ul>
+<li>Classification: Gini impurity or entropy (information gain).
+</li>
+<li>Regression: reduction in MSE.
+</li>
+</ul>
+</li>
+<li><strong>Pruning</strong> – stopping early or post‑pruning to avoid overfitting.
+</li>
+<li>Output: a tree structure that can be traversed end‑to‑end for a prediction.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load <code>MLCourse/mammographic_masses.data.txt</code>.
+</li>
+<li>Encode the diagnosis column (benign = 1, malignant = 0) and the remaining numeric features.
+</li>
+<li>Train a <code>DecisionTreeClassifier</code> (or <code>DecisionTreeRegressor</code> if you treat the target as continuous).
+</li>
+<li>Visualise the tree with <code>sklearn.tree.plot_tree</code> (limit depth=3 for readability).
+</li>
+<li>Compute accuracy on a 70/30 train/test split.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/DecisionTree.ipynb</code> – 18 cells with guided tree building and pruning.
+</li>
+<li><code>MLCourse/MeanMedianMode.ipynb</code> – earlier numeric exercises.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>MLCourse/mammographic_masses.data.txt</code>
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Train a <code>DecisionTreeClassifier</code> on the first 20 rows of <code>mammographic_masses.data.txt</code> with <code>max_depth=3</code>. Export the tree diagram using <code>sklearn.tree.export_text</code>.</p>
+<p>*Expected: a human‑readable tree with at most 3 levels.*</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> Which split criterion is used for classification trees by default?</p>
+<p>A) Mean Squared Error</p>
+<p>B) Gini Impurity</p>
+<p>C) Cross‑Entropy</p>
+<p>D) Variance Reduction</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> Pruning a decision tree is primarily intended to:</p>
+<p>A) Increase training accuracy</p>
+<p>B) Reduce overfitting</p>
+<p>C) Speed up computation</p>
+<p>D) Handle missing values</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>Decision trees are easy to interpret but can overfit when deep; pruning or <code>max_depth</code> mitigates this.
+</li>
+<li>Gini impurity measures how often a randomly chosen element would be incorrectly labeled.
+</li>
+<li>Entropy information gain measures the reduction in uncertainty after a split.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="17">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> Which split criterion is used for classification trees by default?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Mean Squared Error</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Gini Impurity</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Cross‑Entropy</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Variance Reduction</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> Pruning a decision tree is primarily intended to:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>Increase training accuracy</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>Reduce overfitting</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>Speed up computation</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>Handle missing values</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="16-k-means-clustering.htm"><span>Previous</span><strong>16 · K‑Means Clustering</strong></a><a class="chapter-nav next" href="18-ensemble-boosting.htm"><span>Next</span><strong>18 · Ensemble &amp; Boosting</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Model Fieldnotes · Machine Learning Course</title>
+  <meta name="description" content="A source-grounded machine learning field guide.">
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-base="">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.htm" aria-label="Model Fieldnotes home">
+      <img src="assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="index.htm#roadmap">Roadmap</a>
+      <a href="index.htm#progress">Progress</a>
+      <a href="index.htm#about">About</a>
+      <a href="MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">An open field guide · 34 chapters</p>
+      <h1>Learn the shape of a <em>model.</em></h1>
+      <p class="hero-lede">A source-grounded path through statistics, machine learning, deep learning, and applied generative AI—built for deliberate, hands-on study.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#roadmap">Start the roadmap</a>
+        <a class="button button-secondary" href="MLCourseSlides.pdf" target="_blank" rel="noopener">Open the PDF</a>
+      </div>
+    </div>
+    <div class="specimen" aria-label="Course specimen">
+      <div class="specimen-grid"></div>
+      <div class="specimen-ring ring-one"></div>
+      <div class="specimen-ring ring-two"></div>
+      <div class="specimen-axis axis-x"></div>
+      <div class="specimen-axis axis-y"></div>
+      <div class="specimen-dot dot-one"></div>
+      <div class="specimen-dot dot-two"></div>
+      <div class="specimen-dot dot-three"></div>
+      <div class="specimen-label label-a">X̄</div>
+      <div class="specimen-label label-b">ŷ</div>
+      <p>FIELD SPECIMEN / ML-34</p>
+    </div>
+  </div>
+</section>
+
+<section class="source-note" aria-label="Source availability">
+  <span class="source-mark">i</span>
+  <div><strong>Preserved sources:</strong> all 34 topic notes and the 445-page <code>MLCourseSlides.pdf</code> are included.</div>
+  <div><strong>Practice files bundled:</strong> 109 practice files (notebooks, scripts, datasets, and examples) are available in <code>MLCourse/</code>. Each chapter lists matching files; a small number of source assets were intentionally withheld.</div>
+</section>
+
+<section class="metrics" aria-label="Course overview">
+  <article class="metric-card"><span class="metric-index">01</span><h2>A guided route</h2><p>Prerequisite-based chapters move from Python and statistics into classical ML, deep learning, generative AI, and responsible deployment.</p></article><article class="metric-card"><span class="metric-index">34</span><h2>Field notes</h2><p>Every chapter is based on the supplied Markdown notes, with a source-to-PDF trail and practical browser checkpoints.</p></article><article class="metric-card"><span class="metric-index">445</span><h2>Slides</h2><p>The original course deck remains intact and is available as a searchable PDF companion.</p></article>
+</section>
+
+<section id="progress" class="progress-panel" aria-labelledby="progress-title">
+  <div>
+    <p class="eyebrow">Your local study log</p>
+    <h2 id="progress-title">Progress</h2>
+  </div>
+  <div class="progress-summary">
+    <strong id="progress-count" aria-live="polite" aria-atomic="true">0 / 34</strong>
+    <span>chapters complete</span>
+  </div>
+  <div class="progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="34" aria-valuenow="0">
+    <span id="progress-fill"></span>
+  </div>
+</section>
+
+<section id="roadmap" class="roadmap-section">
+  <div class="section-heading">
+    <p class="eyebrow">Prerequisite sequence</p>
+    <h2>The 34-chapter roadmap</h2>
+  </div>
+  <div class="roadmap-filter">
+    <label for="topic-filter">Find a fieldnote</label>
+    <input id="topic-filter" type="search" placeholder="Search title or chapter…" autocomplete="off">
+  </div>
+  <div class="topic-grid" id="topic-grid">
+    
+      <article class="topic-card" data-topic="1">
+        <div class="topic-card-top">
+          <span class="topic-number">01</span>
+          <button class="progress-toggle" type="button" data-progress-topic="1" aria-pressed="false" aria-label="Mark topic 1 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Start here</p>
+        <h3><a href="topics/01-getting-set-up.htm">Getting Set Up</a></h3>
+        <p>Installation checklist – Anaconda or hosted environment – and download course materials.</p>
+        <a class="text-link" href="topics/01-getting-set-up.htm" aria-label="Read topic 1: Getting Set Up">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="2">
+        <div class="topic-card-top">
+          <span class="topic-number">02</span>
+          <button class="progress-toggle" type="button" data-progress-topic="2" aria-pressed="false" aria-label="Mark topic 2 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 1</p>
+        <h3><a href="topics/02-python-basics.htm">Python Basics</a></h3>
+        <p>Core Python syntax, control flow, functions, and an intro to NumPy.</p>
+        <a class="text-link" href="topics/02-python-basics.htm" aria-label="Read topic 2: Python Basics">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="3">
+        <div class="topic-card-top">
+          <span class="topic-number">03</span>
+          <button class="progress-toggle" type="button" data-progress-topic="3" aria-pressed="false" aria-label="Mark topic 3 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 2</p>
+        <h3><a href="topics/03-types-of-data.htm">Types of Data</a></h3>
+        <p>Continuous, categorical, and mixed data types – with practice on real datasets.</p>
+        <a class="text-link" href="topics/03-types-of-data.htm" aria-label="Read topic 3: Types of Data">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="4">
+        <div class="topic-card-top">
+          <span class="topic-number">04</span>
+          <button class="progress-toggle" type="button" data-progress-topic="4" aria-pressed="false" aria-label="Mark topic 4 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 3</p>
+        <h3><a href="topics/04-mean-median-mode.htm">Mean, Median &amp; Mode</a></h3>
+        <p>Measures of central tendency – formulas, when to use each, and practice with NumPy/Pandas.</p>
+        <a class="text-link" href="topics/04-mean-median-mode.htm" aria-label="Read topic 4: Mean, Median &amp; Mode">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="5">
+        <div class="topic-card-top">
+          <span class="topic-number">05</span>
+          <button class="progress-toggle" type="button" data-progress-topic="5" aria-pressed="false" aria-label="Mark topic 5 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 4</p>
+        <h3><a href="topics/05-std-dev-variance.htm">Standard Deviation &amp; Variance</a></h3>
+        <p>Measures of spread – formulas, intuition, and practice with NumPy/Pandas on real data.</p>
+        <a class="text-link" href="topics/05-std-dev-variance.htm" aria-label="Read topic 5: Standard Deviation &amp; Variance">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="6">
+        <div class="topic-card-top">
+          <span class="topic-number">06</span>
+          <button class="progress-toggle" type="button" data-progress-topic="6" aria-pressed="false" aria-label="Mark topic 6 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 5</p>
+        <h3><a href="topics/06-histograms.htm">Histograms</a></h3>
+        <p>Visualizing distributions with histograms – Seaborn/Matplotlib practice.</p>
+        <a class="text-link" href="topics/06-histograms.htm" aria-label="Read topic 6: Histograms">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="7">
+        <div class="topic-card-top">
+          <span class="topic-number">07</span>
+          <button class="progress-toggle" type="button" data-progress-topic="7" aria-pressed="false" aria-label="Mark topic 7 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 6</p>
+        <h3><a href="topics/07-probability-density.htm">Probability Density Functions</a></h3>
+        <p>Continuous distributions – PDF, CDF, and practice with scipy and notebook exercises.</p>
+        <a class="text-link" href="topics/07-probability-density.htm" aria-label="Read topic 7: Probability Density Functions">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="8">
+        <div class="topic-card-top">
+          <span class="topic-number">08</span>
+          <button class="progress-toggle" type="button" data-progress-topic="8" aria-pressed="false" aria-label="Mark topic 8 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 7</p>
+        <h3><a href="topics/08-percentiles-moments.htm">Percentiles &amp; Moments</a></h3>
+        <p>Percentiles, quartiles, skewness, kurtosis – formulas and notebook practice.</p>
+        <a class="text-link" href="topics/08-percentiles-moments.htm" aria-label="Read topic 8: Percentiles &amp; Moments">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="9">
+        <div class="topic-card-top">
+          <span class="topic-number">09</span>
+          <button class="progress-toggle" type="button" data-progress-topic="9" aria-pressed="false" aria-label="Mark topic 9 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 8</p>
+        <h3><a href="topics/09-covariance-correlation.htm">Covariance &amp; Correlation</a></h3>
+        <p>Measuring joint variability – covariance, Pearson r, and practice on MovieLens data.</p>
+        <a class="text-link" href="topics/09-covariance-correlation.htm" aria-label="Read topic 9: Covariance &amp; Correlation">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="10">
+        <div class="topic-card-top">
+          <span class="topic-number">10</span>
+          <button class="progress-toggle" type="button" data-progress-topic="10" aria-pressed="false" aria-label="Mark topic 10 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 9</p>
+        <h3><a href="topics/10-conditional-probability.htm">Conditional Probability</a></h3>
+        <p>P(A|B) notation, Bayes&#x27; rule, and exercise notebook with solutions.</p>
+        <a class="text-link" href="topics/10-conditional-probability.htm" aria-label="Read topic 10: Conditional Probability">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="11">
+        <div class="topic-card-top">
+          <span class="topic-number">11</span>
+          <button class="progress-toggle" type="button" data-progress-topic="11" aria-pressed="false" aria-label="Mark topic 11 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 10</p>
+        <h3><a href="topics/11-bayes-theorem.htm">Bayes’ Theorem</a></h3>
+        <p>Naïve Bayes classifier – theory, spam‑filter example, and notebook practice.</p>
+        <a class="text-link" href="topics/11-bayes-theorem.htm" aria-label="Read topic 11: Bayes’ Theorem">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="12">
+        <div class="topic-card-top">
+          <span class="topic-number">12</span>
+          <button class="progress-toggle" type="button" data-progress-topic="12" aria-pressed="false" aria-label="Mark topic 12 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 11</p>
+        <h3><a href="topics/12-simple-linear-regression.htm">Simple Linear Regression</a></h3>
+        <p>Least‑squares line, R², residuals – theory from slides plus Python notebook practice.</p>
+        <a class="text-link" href="topics/12-simple-linear-regression.htm" aria-label="Read topic 12: Simple Linear Regression">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="13">
+        <div class="topic-card-top">
+          <span class="topic-number">13</span>
+          <button class="progress-toggle" type="button" data-progress-topic="13" aria-pressed="false" aria-label="Mark topic 13 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 12</p>
+        <h3><a href="topics/13-polynomial-regression.htm">Polynomial Regression</a></h3>
+        <p>Fitting curved relationships – polynomial degree, overfitting, and evaluation.</p>
+        <a class="text-link" href="topics/13-polynomial-regression.htm" aria-label="Read topic 13: Polynomial Regression">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="14">
+        <div class="topic-card-top">
+          <span class="topic-number">14</span>
+          <button class="progress-toggle" type="button" data-progress-topic="14" aria-pressed="false" aria-label="Mark topic 14 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 13</p>
+        <h3><a href="topics/14-multiple-regression.htm">Multiple Regression</a></h3>
+        <p>Multiple predictors, interpretation of coefficients, and practice on the voting dataset.</p>
+        <a class="text-link" href="topics/14-multiple-regression.htm" aria-label="Read topic 14: Multiple Regression">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="15">
+        <div class="topic-card-top">
+          <span class="topic-number">15</span>
+          <button class="progress-toggle" type="button" data-progress-topic="15" aria-pressed="false" aria-label="Mark topic 15 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 14</p>
+        <h3><a href="topics/15-k-fold-cross-validation.htm">K‑Fold Cross‑Validation</a></h3>
+        <p>Evaluating model generalisation – K‑fold procedure, code, and interpretation.</p>
+        <a class="text-link" href="topics/15-k-fold-cross-validation.htm" aria-label="Read topic 15: K‑Fold Cross‑Validation">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="16">
+        <div class="topic-card-top">
+          <span class="topic-number">16</span>
+          <button class="progress-toggle" type="button" data-progress-topic="16" aria-pressed="false" aria-label="Mark topic 16 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 15</p>
+        <h3><a href="topics/16-k-means-clustering.htm">K‑Means Clustering</a></h3>
+        <p>Partitional clustering – algorithm, choosing K, and practice on MovieLens data.</p>
+        <a class="text-link" href="topics/16-k-means-clustering.htm" aria-label="Read topic 16: K‑Means Clustering">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="17">
+        <div class="topic-card-top">
+          <span class="topic-number">17</span>
+          <button class="progress-toggle" type="button" data-progress-topic="17" aria-pressed="false" aria-label="Mark topic 17 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 16</p>
+        <h3><a href="topics/17-decision-trees.htm">Decision Trees</a></h3>
+        <p>Tree‑based classification &amp; regression – theory, split criteria, and practice.</p>
+        <a class="text-link" href="topics/17-decision-trees.htm" aria-label="Read topic 17: Decision Trees">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="18">
+        <div class="topic-card-top">
+          <span class="topic-number">18</span>
+          <button class="progress-toggle" type="button" data-progress-topic="18" aria-pressed="false" aria-label="Mark topic 18 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 17</p>
+        <h3><a href="topics/18-ensemble-boosting.htm">Ensemble &amp; Boosting</a></h3>
+        <p>Random forests, XGBoost, and gradient boosting – theory and practice.</p>
+        <a class="text-link" href="topics/18-ensemble-boosting.htm" aria-label="Read topic 18: Ensemble &amp; Boosting">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="19">
+        <div class="topic-card-top">
+          <span class="topic-number">19</span>
+          <button class="progress-toggle" type="button" data-progress-topic="19" aria-pressed="false" aria-label="Mark topic 19 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 18</p>
+        <h3><a href="topics/19-svm.htm">Support Vector Machines</a></h3>
+        <p>Maximum‑margin hyperplane, kernels, and practice on a simple dataset.</p>
+        <a class="text-link" href="topics/19-svm.htm" aria-label="Read topic 19: Support Vector Machines">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="20">
+        <div class="topic-card-top">
+          <span class="topic-number">20</span>
+          <button class="progress-toggle" type="button" data-progress-topic="20" aria-pressed="false" aria-label="Mark topic 20 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 19</p>
+        <h3><a href="topics/20-recommender-systems.htm">Recommender Systems</a></h3>
+        <p>User‑based and item‑based collaborative filtering, with MovieLens practice.</p>
+        <a class="text-link" href="topics/20-recommender-systems.htm" aria-label="Read topic 20: Recommender Systems">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="21">
+        <div class="topic-card-top">
+          <span class="topic-number">21</span>
+          <button class="progress-toggle" type="button" data-progress-topic="21" aria-pressed="false" aria-label="Mark topic 21 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 20</p>
+        <h3><a href="topics/21-tf-idf.htm">TF‑IDF &amp; Information Retrieval</a></h3>
+        <p>Term‑frequency × inverse‑document‑frequency, document similarity, and practice on a small TSV.</p>
+        <a class="text-link" href="topics/21-tf-idf.htm" aria-label="Read topic 21: TF‑IDF &amp; Information Retrieval">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="22">
+        <div class="topic-card-top">
+          <span class="topic-number">22</span>
+          <button class="progress-toggle" type="button" data-progress-topic="22" aria-pressed="false" aria-label="Mark topic 22 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 21</p>
+        <h3><a href="topics/22-spark-intro.htm">Spark Introduction</a></h3>
+        <p>RDDs, MLlib basics, and small‑scale Spark practice with MovieLens data.</p>
+        <a class="text-link" href="topics/22-spark-intro.htm" aria-label="Read topic 22: Spark Introduction">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="23">
+        <div class="topic-card-top">
+          <span class="topic-number">23</span>
+          <button class="progress-toggle" type="button" data-progress-topic="23" aria-pressed="false" aria-label="Mark topic 23 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 22</p>
+        <h3><a href="topics/23-deep-learning-prereqs.htm">Deep‑Learning Prerequisites</a></h3>
+        <p>Math fundamentals before neural networks – linear algebra, calculus, and probability.</p>
+        <a class="text-link" href="topics/23-deep-learning-prereqs.htm" aria-label="Read topic 23: Deep‑Learning Prerequisites">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="24">
+        <div class="topic-card-top">
+          <span class="topic-number">24</span>
+          <button class="progress-toggle" type="button" data-progress-topic="24" aria-pressed="false" aria-label="Mark topic 24 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 23</p>
+        <h3><a href="topics/24-gradient-descent.htm">Gradient Descent</a></h3>
+        <p>Optimisation core – batch, stochastic, mini‑batch, learning‑rate schedules, and practice.</p>
+        <a class="text-link" href="topics/24-gradient-descent.htm" aria-label="Read topic 24: Gradient Descent">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="25">
+        <div class="topic-card-top">
+          <span class="topic-number">25</span>
+          <button class="progress-toggle" type="button" data-progress-topic="25" aria-pressed="false" aria-label="Mark topic 25 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 24</p>
+        <h3><a href="topics/25-intro-tf.htm">Introduction to TensorFlow</a></h3>
+        <p>TensorFlow basics – graphs, sessions, placeholders, and a simple linear model.</p>
+        <a class="text-link" href="topics/25-intro-tf.htm" aria-label="Read topic 25: Introduction to TensorFlow">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="26">
+        <div class="topic-card-top">
+          <span class="topic-number">26</span>
+          <button class="progress-toggle" type="button" data-progress-topic="26" aria-pressed="false" aria-label="Mark topic 26 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 25</p>
+        <h3><a href="topics/26-keras-cnn.htm">Keras – Convolutional Neural Networks</a></h3>
+        <p>Image classification with Keras Sequential API, CNN layers, and practice on Fashion‑MNIST.</p>
+        <a class="text-link" href="topics/26-keras-cnn.htm" aria-label="Read topic 26: Keras – Convolutional Neural Networks">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="27">
+        <div class="topic-card-top">
+          <span class="topic-number">27</span>
+          <button class="progress-toggle" type="button" data-progress-topic="27" aria-pressed="false" aria-label="Mark topic 27 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 26</p>
+        <h3><a href="topics/27-keras-rnn.htm">Keras – RNNs</a></h3>
+        <p>Recurrent Neural Networks with Keras – theory, sequences, and practice.</p>
+        <a class="text-link" href="topics/27-keras-rnn.htm" aria-label="Read topic 27: Keras – RNNs">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="28">
+        <div class="topic-card-top">
+          <span class="topic-number">28</span>
+          <button class="progress-toggle" type="button" data-progress-topic="28" aria-pressed="false" aria-label="Mark topic 28 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 27</p>
+        <h3><a href="topics/28-transfer-learning.htm">Transfer Learning</a></h3>
+        <p>Pretrained models, fine‑tuning, and practice on mammogram classification.</p>
+        <a class="text-link" href="topics/28-transfer-learning.htm" aria-label="Read topic 28: Transfer Learning">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="29">
+        <div class="topic-card-top">
+          <span class="topic-number">29</span>
+          <button class="progress-toggle" type="button" data-progress-topic="29" aria-pressed="false" aria-label="Mark topic 29 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 28</p>
+        <h3><a href="topics/29-vaes.htm">Variational Auto‑Encoders</a></h3>
+        <p>VAE architecture, reparameterisation trick, and practice on Gaussian toy data.</p>
+        <a class="text-link" href="topics/29-vaes.htm" aria-label="Read topic 29: Variational Auto‑Encoders">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="30">
+        <div class="topic-card-top">
+          <span class="topic-number">30</span>
+          <button class="progress-toggle" type="button" data-progress-topic="30" aria-pressed="false" aria-label="Mark topic 30 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 29</p>
+        <h3><a href="topics/30-gans.htm">Generative Adversarial Networks</a></h3>
+        <p>GAN architecture, training tricks, and practice on Fashion‑MNIST.</p>
+        <a class="text-link" href="topics/30-gans.htm" aria-label="Read topic 30: Generative Adversarial Networks">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="31">
+        <div class="topic-card-top">
+          <span class="topic-number">31</span>
+          <button class="progress-toggle" type="button" data-progress-topic="31" aria-pressed="false" aria-label="Mark topic 31 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 30</p>
+        <h3><a href="topics/31-openai-api.htm">The OpenAI API</a></h3>
+        <p>Chat completions, embeddings, audio transcription, and function calling practice.</p>
+        <a class="text-link" href="topics/31-openai-api.htm" aria-label="Read topic 31: The OpenAI API">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="32">
+        <div class="topic-card-top">
+          <span class="topic-number">32</span>
+          <button class="progress-toggle" type="button" data-progress-topic="32" aria-pressed="false" aria-label="Mark topic 32 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 31</p>
+        <h3><a href="topics/32-rag.htm">Retrieval‑Augmented Generation</a></h3>
+        <p>RAG pipelines with LangChain, vector stores, and practice on the course sample data.</p>
+        <a class="text-link" href="topics/32-rag.htm" aria-label="Read topic 32: Retrieval‑Augmented Generation">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="33">
+        <div class="topic-card-top">
+          <span class="topic-number">33</span>
+          <button class="progress-toggle" type="button" data-progress-topic="33" aria-pressed="false" aria-label="Mark topic 33 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 32</p>
+        <h3><a href="topics/33-llm-agents.htm">LLM Agents &amp; Multi‑Agent Patterns</a></h3>
+        <p>Auto‑GPT‑style workflows, tool use, and coordination patterns.</p>
+        <a class="text-link" href="topics/33-llm-agents.htm" aria-label="Read topic 33: LLM Agents &amp; Multi‑Agent Patterns">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="topic-card" data-topic="34">
+        <div class="topic-card-top">
+          <span class="topic-number">34</span>
+          <button class="progress-toggle" type="button" data-progress-topic="34" aria-pressed="false" aria-label="Mark topic 34 complete">
+            <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="topic-kicker">Complete topic 33</p>
+        <h3><a href="topics/34-ethics.htm">Ethics of Deep Learning</a></h3>
+        <p>Responsible AI checklist, bias, fairness, privacy, and societal impact.</p>
+        <a class="text-link" href="topics/34-ethics.htm" aria-label="Read topic 34: Ethics of Deep Learning">Read fieldnote <span aria-hidden="true">→</span></a>
+      </article>
+  </div>
+</section>
+
+<section id="about" class="about-section">
+  <div>
+    <p class="eyebrow">About the field guide</p>
+    <h2>From observations to responsible decisions.</h2>
+  </div>
+  <div class="about-copy">
+    <p>Model Fieldnotes pairs concise technical prose with short checkpoints and explicit prerequisites. It is designed for readers who know basic Python and want a coherent route through the underlying ideas, not a claim of an all-in-one runnable course.</p>
+    <p>Original course materials and attribution remain preserved. Missing lab assets are identified plainly rather than replaced with invented notebooks or datasets.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="index.htm">Home</a><a href="README.md">Repository guide</a></div>
+</footer>
+<script src="app.js" defer></script>
+
+</body>
+</html>

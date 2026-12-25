@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ethics of Deep Learning · Model Fieldnotes</title>
+  <meta name="description" content="Responsible AI checklist, bias, fairness, privacy, and societal impact.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="34">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 34 / 34</p>
+      <h1>Ethics of Deep Learning</h1>
+      <p>Responsible AI checklist, bias, fairness, privacy, and societal impact.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="34" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/DecisionTree.ipynb</code><span><a href="../MLCourse/DecisionTree.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/DecisionTree.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/SVC.ipynb</code><span><a href="../MLCourse/SVC.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/SVC.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/VariationalAutoEncoders.ipynb</code><span><a href="../MLCourse/VariationalAutoEncoders.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/VariationalAutoEncoders.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/mammographic_masses.data.txt</code><span><a href="../MLCourse/mammographic_masses.data.txt" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/mammographic_masses.data.txt" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 437‑442)</strong></p>
+<ul>
+<li><strong>Bias &amp; fairness</strong> – models can inherit biases present in training data (e.g., under‑representation, historical prejudice). Metrics: demographic parity, equalized odds.
+</li>
+<li><strong>Privacy</strong> – deep nets often require large datasets; techniques include differential privacy, data minimisation, and on‑device inference.
+</li>
+<li><strong>Transparency &amp; explainability</strong> – model decisions can be opaque; methods: feature importance, SHAP, LIME, and model cards.
+</li>
+<li><strong>Societal impact</strong> – automation of jobs, surveillance, weaponisation, and the need for governance frameworks.
+</li>
+<li><strong>Ethical checklist</strong> before deploying a model:
+<ol>
+<li>Define the use‑case and intended audience.
+</li>
+<li>Audit training data for representativeness.
+</li>
+<li>Measure bias on a validation set.
+</li>
+<li>Evaluate privacy risks (membership inference, model inversion).
+</li>
+<li>Plan for monitoring and retraining as data drift occurs.
+</li>
+</ol>
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load a binary classification notebook (e.g., <code>MLCourse/DecisionTree.ipynb</code> or <code>MLCourse/SVC.ipynb</code>).
+</li>
+<li>Split the data into training &amp; test sets.
+</li>
+<li>Compute a bias metric (e.g., demographic parity difference) if a sensitive attribute is available.
+</li>
+<li>Log the results and discuss with a peer whether the model is ready for production.
+</li>
+<li>(Optional) Add <code>tf.keras.layers.RandomFlip</code> / <code>RandomRotation</code> data augmentation as a simple fairness‑by‑diversity trick.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/DecisionTree.ipynb</code> – can be repurposed to examine feature‑wise bias.
+</li>
+<li><code>MLCourse/SVC.ipynb</code> – decision boundary inspection for fairness.
+</li>
+<li><code>MLCourse/VariationalAutoEncoders.ipynb</code> – latent‑space bias exploration.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>MLCourse/mammographic_masses.data.txt</code> (if you want to add a sensitive attribute such as patient age group).
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Load <code>MLCourse/mammographic_masses.data.txt</code>, add a &quot;age_group&quot; column (bin ages into &lt;30, 30‑50, &gt;50), and compute demographic parity difference between the two diagnosis groups if you were to train a classifier.</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> Which of the following is <strong>not</strong> a commonly cited ethical concern for AI systems?</p>
+<p>A) Bias and discrimination</p>
+<p>B) Privacy violations</p>
+<p>C) Model accuracy alone</p>
+<p>D) Job displacement</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: C</strong> – model accuracy is a performance metric, not an ethical concern per se (though it can be related when accuracy differs across groups).</div></details>
+<p><strong>Q2:</strong> Differential privacy adds noise to:</p>
+<p>A) The model architecture</p>
+<p>B) The training data or gradients</p>
+<p>C) The inference output only</p>
+<p>D) The feature names</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>Ethical thinking should be baked into the model‑development lifecycle from day 1.
+</li>
+<li>Bias metrics (demographic parity, equalized odds) quantify fairness across groups.
+</li>
+<li>Differential privacy quantifies the privacy loss ε; smaller ε = more privacy.
+</li>
+<li>Transparency methods (SHAP, LIME) explain individual predictions; model cards document overall model behaviour.
+</li>
+<li>Societal impact assessment (jobs, surveillance, misuse) should accompany every production deployment.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="34">
+              
+              <fieldset class="quiz-question" data-answer="C">
+                <legend><span>01</span> Which of the following is <strong>not</strong> a commonly cited ethical concern for AI systems?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Bias and discrimination</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Privacy violations</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Model accuracy alone</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Job displacement</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> Differential privacy adds noise to:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>The model architecture</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>The training data or gradients</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>The inference output only</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>The feature names</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="33-llm-agents.htm"><span>Previous</span><strong>33 · LLM Agents &amp; Multi‑Agent Patterns</strong></a><span></span></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

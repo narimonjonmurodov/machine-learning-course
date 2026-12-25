@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Spark Introduction · Model Fieldnotes</title>
+  <meta name="description" content="RDDs, MLlib basics, and small‑scale Spark practice with MovieLens data.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="22">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 22 / 34</p>
+      <h1>Spark Introduction</h1>
+      <p>RDDs, MLlib basics, and small‑scale Spark practice with MovieLens data.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="22" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/ml-100k/u.data</code><span><a href="../MLCourse/ml-100k/u.data" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/ml-100k/u.data" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/SparkLinearRegression.py</code><span><a href="../MLCourse/SparkLinearRegression.py" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/SparkLinearRegression.py" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/SparkKMeans.py</code><span><a href="../MLCourse/SparkKMeans.py" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/SparkKMeans.py" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/SparkDecisionTree.py</code><span><a href="../MLCourse/SparkDecisionTree.py" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/SparkDecisionTree.py" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/SparkPCA.py</code><span><a href="../MLCourse/SparkPCA.py" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/SparkPCA.py" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/ml-100k</code><span><a href="https://github.com/narimonjonmurodov/machine-learning-course/tree/main/MLCourse/ml-100k" target="_blank" rel="noopener">Browse on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 216‑241)</strong></p>
+<ul>
+<li><strong>Resilient Distributed Datasets (RDDs)</strong> – the fundamental data structure of Spark: immutable, partitioned collections of objects.
+</li>
+<li><strong>Transformations</strong> (<code>map</code>, <code>filter</code>, <code>flatMap</code>) and <strong>actions</strong> (<code>collect</code>, <code>reduce</code>, <code>count</code>).
+</li>
+<li><strong>DataFrame API</strong> – higher‑level structure, optimiser‑aware, works with SQL.
+</li>
+<li><strong>MLlib common algorithms</strong>: linear regression, K‑means, PCA, logistic regression, naive Bayes.
+</li>
+<li><strong>Pipeline</strong> – chain of stages (feature transformation → model → evaluation).
+</li>
+</ul>
+<p><strong>What to do next</strong> (local mode, no cluster needed)</p>
+<ol>
+<li>Ensure PySpark is installed: <code>pip install pyspark</code>.
+</li>
+<li>Start a local Spark session: <code>spark = SparkSession.builder.appName(&#x27;ml‑course&#x27;).getOrCreate()</code>.
+</li>
+<li>Load <code>MLCourse/ml-100k/u.data</code> as a DataFrame with schema <code>userId INT, movieId INT, rating FLOAT, timestamp LONG</code>.
+</li>
+<li>Perform a <code>groupBy(&#x27;userId&#x27;).agg(avg(&#x27;rating&#x27;).alias(&#x27;avg_rating&#x27;))</code> and show the top 10 users by average rating.
+</li>
+<li>Train a <code>LinearRegression</code> via MLlib on a small synthetic dataset to see the syntax.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/SparkLinearRegression.py</code> – standalone script.
+</li>
+<li><code>MLCourse/SparkKMeans.py</code> – K‑means in Spark.
+</li>
+<li><code>MLCourse/SparkDecisionTree.py</code> – decision tree trainer.
+</li>
+<li><code>MLCourse/SparkPCA.py</code> – PCA demonstration.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>MLCourse/ml-100k/</code> (small enough for local Spark)
+</li>
+<li><code>MLCourse/ml-100k/u.data</code>
+</li>
+</ul>
+<blockquote><strong>Tip:</strong> When running PySpark locally, use <code>master(&#x27;local[*]&#x27;)</code> to utilise all CPU cores.</blockquote>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Start PySpark in local mode and load <code>ml-100k/u.data</code> as a DataFrame. Compute the average rating per user and show the top 5 users.</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> The fundamental data structure in Spark is:</p>
+<p>A) DataFrame</p>
+<p>B) RDD</p>
+<p>C) Dataset</p>
+<p>D) Table</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> Transformations in Spark are:</p>
+<p>A) Actions that return a value</p>
+<p>B) Lazy‑evaluated operations that create a new dataset</p>
+<p>C) Immediate computations</p>
+<p>D) SQL queries only</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>RDDs are the low‑level API; DataFrames provide optimisation and SQL interop.
+</li>
+<li>Transformations (<code>map</code>, <code>filter</code>) build a lineage; actions (<code>collect</code>, <code>trigger</code> computation).
+</li>
+<li>MLlib implements common ML algorithms distributed across a cluster (or locally).
+</li>
+<li>Pipelines chain feature transformers, models, and evaluators.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="22">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> The fundamental data structure in Spark is:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>DataFrame</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>RDD</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Dataset</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Table</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> Transformations in Spark are:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>Actions that return a value</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>Lazy‑evaluated operations that create a new dataset</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>Immediate computations</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>SQL queries only</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="21-tf-idf.htm"><span>Previous</span><strong>21 · TF‑IDF &amp; Information Retrieval</strong></a><a class="chapter-nav next" href="23-deep-learning-prereqs.htm"><span>Next</span><strong>23 · Deep‑Learning Prerequisites</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>The OpenAI API · Model Fieldnotes</title>
+  <meta name="description" content="Chat completions, embeddings, audio transcription, and function calling practice.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="31">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 31 / 34</p>
+      <h1>The OpenAI API</h1>
+      <p>Chat completions, embeddings, audio transcription, and function calling practice.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="31" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/GenAI/French.mp3</code><span><a href="../MLCourse/GenAI/French.mp3" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/GenAI/French.mp3" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/GenAI/Hi.mp3</code><span><a href="../MLCourse/GenAI/Hi.mp3" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/GenAI/Hi.mp3" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/GenAI/Chat-Completions.py</code><span><a href="../MLCourse/GenAI/Chat-Completions.py" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/GenAI/Chat-Completions.py" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/GenAI/Embedding.py</code><span><a href="../MLCourse/GenAI/Embedding.py" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/GenAI/Embedding.py" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/GenAI/Audio.py</code><span><a href="../MLCourse/GenAI/Audio.py" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/GenAI/Audio.py" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/GenAI/Responses.py</code><span><a href="../MLCourse/GenAI/Responses.py" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/GenAI/Responses.py" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 377‑390)</strong></p>
+<ul>
+<li><strong>Chat Completions</strong> – <code>gpt‑3.5‑turbo</code> or <code>gpt‑4</code> with a system + user message list.
+</li>
+<li><strong>Embeddings</strong> – <code>text-embedding-ada-002</code> produces a 1536‑dim vector; cosine similarity measures semantic proximity.
+</li>
+<li><strong>Audio Transcription/Translation</strong> – Whisper model for mp3/wav files (used in the course’s <code>GenAI/Audio.py</code>).
+</li>
+<li><strong>Function Calling</strong> – describe JSON schemas; the model returns a function name + arguments for downstream execution.
+</li>
+<li><strong>Moderation</strong> – check user input against OpenAI’s policy before sending to the model.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Set your OpenAI API key as an environment variable: <code>export OPENAI_API_KEY=&quot;sk-…&quot;</code>.
+</li>
+<li>Replicate the <code>GenAI/Chat-Completions.py</code> pattern: prompt → <code>client.chat.completions.create</code> → print the assistant message.
+</li>
+<li>Test embeddings: create two sentences, compute their vectors, and print the cosine similarity (<code>np.dot(a,b)/(np.linalg.norm(a)*np.linalg.norm(b))</code>).
+</li>
+<li>Transcribe one of the <code>MLCourse/GenAI/*.mp3</code> files using <code>client.audio.transcriptions.create(model=&quot;whisper-1&quot;, file=...)</code>.
+</li>
+<li>(Optional) Define a simple function schema (e.g., <code>get_weather(city)</code>) and call the model with <code>function_call={&quot;name&quot;:&quot;get_weather&quot;,&quot;arguments&quot;:&#x27;{&quot;city&quot;:&quot;San Francisco&quot;}&#x27;}</code>.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/GenAI/Chat-Completions.py</code> – script demo.
+</li>
+<li><code>MLCourse/GenAI/Embedding.py</code> – embedding generation and similarity.
+</li>
+<li><code>MLCourse/GenAI/Audio.py</code> – Whisper transcription.
+</li>
+<li><code>MLCourse/GenAI/Responses.py</code> – assistant responses (beta).
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>MLCourse/GenAI/*.mp3</code> (hi.mp3, french.mp3)
+</li>
+<li>No external CSVs needed for the API demos.
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Set <code>OPENAI_API_KEY</code> and run:</p>
+<pre><code class="language-python">import openai, os
+openai.api_key = os.getenv(&quot;OPENAI_API_KEY&quot;)
+resp = openai.ChatCompletion.create(model=&quot;gpt-3.5-turbo&quot;, messages=[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Say hello!&quot;}])
+print(resp.choices[0].message.content)</code></pre>
+<p>*Expected: &quot;Hello! How can I help you today?&quot;*</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> Which endpoint provides chat completion with <code>gpt‑3.5‑turbo</code>?</p>
+<p>A) <code>openai.Completion.create</code></p>
+<p>B) <code>openai.ChatCompletion.create</code></p>
+<p>C) <code>openai.Embedding.create</code></p>
+<p>D) <code>openai.Audio.create</code></p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> Whisper can transcribe:</p>
+<p>A) Only .wav files</p>
+<p>B) Only .mp3 files</p>
+<p>C) Both .wav and .mp3 (and other audio formats)</p>
+<p>D) Only text files</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: C</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>Always keep your API key secure – use environment variables, never hard‑code.
+</li>
+<li>Chat completions use a message list <code>[{&quot;role&quot;: &quot;system&quot;, ...}, {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;...&quot;}]</code>.
+</li>
+<li>Embeddings are 1536‑dim vectors; cosine similarity measures semantic proximity.
+</li>
+<li>Whisper supports multilingual transcription and translation.
+</li>
+<li>Function calling lets the model output JSON‑structured calls for downstream execution.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="31">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> Which endpoint provides chat completion with <code>gpt‑3.5‑turbo</code>?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b><code>openai.Completion.create</code></span></label><label><input type="radio" name="q1" value="B"><span><b>B</b><code>openai.ChatCompletion.create</code></span></label><label><input type="radio" name="q1" value="C"><span><b>C</b><code>openai.Embedding.create</code></span></label><label><input type="radio" name="q1" value="D"><span><b>D</b><code>openai.Audio.create</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="C">
+                <legend><span>02</span> Whisper can transcribe:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>Only .wav files</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>Only .mp3 files</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>Both .wav and .mp3 (and other audio formats)</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>Only text files</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="30-gans.htm"><span>Previous</span><strong>30 · Generative Adversarial Networks</strong></a><a class="chapter-nav next" href="32-rag.htm"><span>Next</span><strong>32 · Retrieval‑Augmented Generation</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

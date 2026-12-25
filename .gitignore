@@ -1,0 +1,46 @@
+# See https://help.github.com/articles/adding-a-gitignore-file-to-your-repo/ for more info
+# Basic gitignore for the ML course site
+
+# Large and binary files are ignored by default; the bundled course tree is
+# included below.
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp3
+*.gz
+*.zip
+
+# Data folders outside the bundled course tree
+MNIST_data/
+ml-100k/
+subset-small.tsv
+PastHires.csv
+house-votes-84.*
+
+# Keep the bundled course materials, including files ignored by type above.
+!MLCourse/**
+!assets/previews/preview-home-desktop.png
+!assets/previews/preview-home-mobile.png
+
+# Withheld course materials
+MLCourse/emails/
+MLCourse/access_log.txt
+MLCourse/subset-small.tsv
+MLCourse/house-votes-84.names.txt
+MLCourse/mammographic_masses.names.txt
+MLCourse/GenAI/scripts_tng.zip
+MLCourse/GenAI/data_lines.txt
+MLCourse/GenAI/extract-script.py
+MLCourse/GenAI/extract-script-new.py
+
+# Jupyter and Python cache
+**/__pycache__/
+**.ipynb_checkpoints/
+
+# The site slide deck is intentionally versioned.
+!MLCourseSlides.pdf
+
+# Site‑specific
+.DS_Store

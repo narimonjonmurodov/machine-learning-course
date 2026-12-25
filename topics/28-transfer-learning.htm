@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Transfer Learning · Model Fieldnotes</title>
+  <meta name="description" content="Pretrained models, fine‑tuning, and practice on mammogram classification.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="28">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 28 / 34</p>
+      <h1>Transfer Learning</h1>
+      <p>Pretrained models, fine‑tuning, and practice on mammogram classification.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="28" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/mammo_masses_project.ipynb</code><span><a href="../MLCourse/mammo_masses_project.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/mammo_masses_project.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/TransferLearning.ipynb</code><span><a href="../MLCourse/TransferLearning.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/TransferLearning.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/VariationalAutoEncoders.ipynb</code><span><a href="../MLCourse/VariationalAutoEncoders.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/VariationalAutoEncoders.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/mammographic_masses.data.txt</code><span><a href="../MLCourse/mammographic_masses.data.txt" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/mammographic_masses.data.txt" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 325‑332)</strong></p>
+<ul>
+<li><strong>Transfer learning</strong> – take a model trained on a large dataset (e.g., ImageNet) and reuse it for a new task.
+</li>
+<li><strong>Fine‑tuning</strong> – unfreeze some top layers and continue training on the new data.
+</li>
+<li><strong>Feature extraction</strong> – freeze all layers and use the model’s penultimate activations as features.
+</li>
+<li><strong>Common architectures</strong>: ResNet, VGG, EfficientNet, XGBoost (as a “model” in ensemble contexts).
+</li>
+<li><strong>Why it works</strong>: early layers learn generic features (edges, textures); later layers are task‑specific.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load <code>MLCourse/mammo_masses_project.ipynb</code> (or use <code>tf.keras.applications.MobileNetV2</code> with ImageNet weights).
+</li>
+<li>Replace the top classification head with a new <code>Dense(2, activation=&#x27;softmax&#x27;)</code> for benign vs. malignant.
+</li>
+<li>Freeze the base model initially; train the new head for 2‑3 epochs.
+</li>
+<li>Unfreeze the top 20% of base layers and fine‑train for another 3‑5 epochs with a lower learning rate (e.g., 1e‑4).
+</li>
+<li>Compare training/validation accuracy before and after unfreezing.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/TransferLearning.ipynb</code> – 21 cells guiding a MobileNetV2 fine‑tune on the mammogram project.
+</li>
+<li><code>MLCourse/VariationalAutoEncoders.ipynb</code> – latent‑space concepts that overlap with transfer learning.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>MLCourse/mammographic_masses.data.txt</code>
+</li>
+<li>Keras ImageNet pretrained weights (downloaded automatically).
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Use MobileNetV2 with ImageNet weights, freeze the base, add a <code>GlobalAveragePooling2D</code> + <code>Dense(2, softmax)</code> head. Train for 3 epochs on the mammogram dataset. Then unfreeze the top 10 layers and fine‑train for 2 more epochs with lr=1e‑4. Compare results.</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> In transfer learning, &quot;feature extraction&quot; means:</p>
+<p>A) Retrain the entire model from scratch</p>
+<p>B) Freeze all base layers and only train the new head</p>
+<p>C) Replace the optimizer</p>
+<p>D) Increase the learning rate</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> Fine‑tuning typically unfreezes:</p>
+<p>A) The entire base model</p>
+<p>B) The last few layers of the base model</p>
+<p>C) Only the input preprocessing</p>
+<p>D) The loss function</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>Transfer learning leverages pre‑trained models (ImageNet) to jump‑start training on a new task.
+</li>
+<li>Fine‑tuning unfreezes progressively more base layers with lower learning rates.
+</li>
+<li>Feature extraction (frozen base) is fastest; fine‑tuning usually yields better accuracy.
+</li>
+<li>Common backbones: ResNet, VGG, EfficientNet, XGBoost (for tabular data).
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="28">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> In transfer learning, &quot;feature extraction&quot; means:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Retrain the entire model from scratch</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Freeze all base layers and only train the new head</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Replace the optimizer</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Increase the learning rate</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> Fine‑tuning typically unfreezes:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>The entire base model</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>The last few layers of the base model</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>Only the input preprocessing</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>The loss function</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="27-keras-rnn.htm"><span>Previous</span><strong>27 · Keras – RNNs</strong></a><a class="chapter-nav next" href="29-vaes.htm"><span>Next</span><strong>29 · Variational Auto‑Encoders</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

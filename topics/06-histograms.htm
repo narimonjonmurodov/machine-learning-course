@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Histograms · Model Fieldnotes</title>
+  <meta name="description" content="Visualizing distributions with histograms – Seaborn/Matplotlib practice.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="6">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 06 / 34</p>
+      <h1>Histograms</h1>
+      <p>Visualizing distributions with histograms – Seaborn/Matplotlib practice.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="6" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/PastHires.csv</code><span><a href="../MLCourse/PastHires.csv" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/PastHires.csv" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/Seaborn.ipynb</code><span><a href="../MLCourse/Seaborn.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Seaborn.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/Python101.ipynb</code><span><a href="../MLCourse/Python101.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Python101.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 18‑22)</strong></p>
+<ul>
+<li>A histogram groups numeric data into bins and shows the frequency (count) in each bin.
+</li>
+<li>Choosing the number of bins: Sturges, Freedman‑Diaconis, or visual inspection.
+</li>
+<li>Relates to probability density: the area of all bars = 1 when normalized.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load <code>MLCourse/PastHires.csv</code>.
+</li>
+<li>Using Seaborn (<code>sns.histplot</code>), plot a histogram of &quot;Years Experience&quot; with <code>kde=True</code> to see the density curve.
+</li>
+<li>Experiment with <code>bins=&#x27;auto&#x27;</code> and <code>bins=10</code> – describe how the shape perception changes.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/Seaborn.ipynb</code> – contains a dedicated histogram cell (cell ~20).
+</li>
+<li><code>MLCourse/Python101.ipynb</code> – introduces Matplotlib pyplot.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>MLCourse/PastHires.csv</code>
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Load <code>MLCourse/PastHires.csv</code> and create a histogram of &quot;Salary&quot; with 5 bins and a KDE overlay. Note the skewness.</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> What does a histogram show?</p>
+<p>A) The exact values of each data point</p>
+<p>B) The frequency of data within intervals (bins)</p>
+<p>C) The correlation between two variables</p>
+<p>D) The mean and median of the dataset</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> Which of the following is <strong>not</strong> a common method for choosing the number of bins?</p>
+<p>A) Sturges&#x27; formula</p>
+<p>B) Freedman‑Diaconis rule</p>
+<p>C) Square‑root choice</p>
+<p>D) Z-score normalization</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: D</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>Histograms reveal the shape of the distribution (symmetric, skewed, bimodal).
+</li>
+<li>KDE (Kernel Density Estimate) smooths the histogram to show the underlying density.
+</li>
+<li>Choose bin count carefully: too few hides detail, too many introduces noise.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="6">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> What does a histogram show?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>The exact values of each data point</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>The frequency of data within intervals (bins)</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>The correlation between two variables</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>The mean and median of the dataset</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="D">
+                <legend><span>02</span> Which of the following is <strong>not</strong> a common method for choosing the number of bins?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>Sturges&#x27; formula</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>Freedman‑Diaconis rule</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>Square‑root choice</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>Z-score normalization</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="05-std-dev-variance.htm"><span>Previous</span><strong>05 · Standard Deviation &amp; Variance</strong></a><a class="chapter-nav next" href="07-probability-density.htm"><span>Next</span><strong>07 · Probability Density Functions</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

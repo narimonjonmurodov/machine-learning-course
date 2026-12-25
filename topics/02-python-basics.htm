@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Python Basics · Model Fieldnotes</title>
+  <meta name="description" content="Core Python syntax, control flow, functions, and an intro to NumPy.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="2">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 02 / 34</p>
+      <h1>Python Basics</h1>
+      <p>Core Python syntax, control flow, functions, and an intro to NumPy.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="2" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/Python101.ipynb</code><span><a href="../MLCourse/Python101.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Python101.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 3‑5)</strong></p>
+<ul>
+<li>Variables, data types, and operators.
+</li>
+<li>Control flow: <code>if</code>, <code>elif</code>, <code>else</code> and loops (<code>for</code>, <code>while</code>).
+</li>
+<li>Functions: definition, arguments, return values, and default parameters.
+</li>
+<li>Introduction to <strong>NumPy</strong>: arrays, basic operations, and vectorized computation.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Open a new Jupyter notebook (<code>jupyter notebook</code>).
+</li>
+<li>Practice writing a function that computes the factorial of a number both recursively and iteratively.
+</li>
+<li>Import NumPy and create a 1‑D array of 10 random numbers, then compute its mean and standard deviation using NumPy functions (not Python loops).
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/Python101.ipynb</code> – cells 13‑42 cover Python fundamentals and NumPy basics.
+</li>
+</ul>
+<p><strong>Data files used later</strong></p>
+<ul>
+<li>The skills you practice here will be applied to <code>house-votes-84.data.txt</code>, <code>mammographic_masses.data.txt</code>, and the MovieLens datasets.
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Write a function <code>is_prime(n)</code> that returns <code>True</code> if <code>n</code> is a prime number and <code>False</code> otherwise. Test it on <code>n = 17</code> and <code>n = 20</code>.</p>
+<p>*Expected output: <code>17 → True</code>, <code>20 → False</code>*</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> Which of the following creates a NumPy array from a Python list <code>lst</code>?</p>
+<p>A) <code>np.lst(lst)</code></p>
+<p>B) <code>np.array(lst)</code></p>
+<p>C) <code>np.list(lst)</code></p>
+<p>D) <code>np.make_array(lst)</code></p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> What does <code>np.mean([1, 2, 3])</code> return?</p>
+<p>A) <code>2</code></p>
+<p>B) <code>1</code></p>
+<p>C) <code>6</code></p>
+<p>D) <code>Error</code></p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: A</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>Functions reduce code duplication; always document inputs/outputs with a docstring.
+</li>
+<li>NumPy vectorises operations – avoid Python loops over arrays when possible.
+</li>
+<li><code>np.mean</code>, <code>np.std</code>, and <code>np.median</code> are the most common descriptive statistics.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="2">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> Which of the following creates a NumPy array from a Python list <code>lst</code>?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b><code>np.lst(lst)</code></span></label><label><input type="radio" name="q1" value="B"><span><b>B</b><code>np.array(lst)</code></span></label><label><input type="radio" name="q1" value="C"><span><b>C</b><code>np.list(lst)</code></span></label><label><input type="radio" name="q1" value="D"><span><b>D</b><code>np.make_array(lst)</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="A">
+                <legend><span>02</span> What does <code>np.mean([1, 2, 3])</code> return?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b><code>2</code></span></label><label><input type="radio" name="q2" value="B"><span><b>B</b><code>1</code></span></label><label><input type="radio" name="q2" value="C"><span><b>C</b><code>6</code></span></label><label><input type="radio" name="q2" value="D"><span><b>D</b><code>Error</code></span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="01-getting-set-up.htm"><span>Previous</span><strong>01 · Getting Set Up</strong></a><a class="chapter-nav next" href="03-types-of-data.htm"><span>Next</span><strong>03 · Types of Data</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

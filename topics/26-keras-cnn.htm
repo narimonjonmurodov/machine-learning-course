@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Keras – Convolutional Neural Networks · Model Fieldnotes</title>
+  <meta name="description" content="Image classification with Keras Sequential API, CNN layers, and practice on Fashion‑MNIST.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="26">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 26 / 34</p>
+      <h1>Keras – Convolutional Neural Networks</h1>
+      <p>Image classification with Keras Sequential API, CNN layers, and practice on Fashion‑MNIST.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="26" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/Keras-CNN.ipynb</code><span><a href="../MLCourse/Keras-CNN.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Keras-CNN.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/Keras.ipynb</code><span><a href="../MLCourse/Keras.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Keras.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 302‑311)</strong></p>
+<ul>
+<li><strong>Convolutional layer</strong> (<code>Conv2D</code>) extracts spatial features via learnable filters.
+</li>
+<li><strong>Pooling layer</strong> (<code>MaxPooling2D</code>) reduces spatial size, retains strongest activations.
+</li>
+<li><strong>Stack</strong>: Conv → Activation → Pool → (optional Conv) → Flatten → Dense.
+</li>
+<li><strong>Compilation</strong>: loss (e.g., <code>sparse_categorical_crossentropy</code>), optimizer (<code>adam</code>), metrics (<code>accuracy</code>).
+</li>
+<li><strong>Transfer learning</strong> – pre‑trained weights (ImageNet) can be fine‑tuned.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load Fashion‑MNIST (<code>tf.keras.datasets.fashion_mnist</code>) or use the GAN notebook’s dataset.
+</li>
+<li>Normalise pixel values to [0,1].
+</li>
+<li>Build a <code>Sequential</code> model:
+<ul>
+<li><code>Conv2D(32, (3,3), activation=&#x27;relu&#x27;, input_shape=(28,28,1))</code>
+</li>
+<li><code>MaxPooling2D((2,2))</code>
+</li>
+<li><code>Conv2D(64, (3,3), activation=&#x27;relu&#x27;)</code>
+</li>
+<li><code>MaxPooling2D((2,2))</code>
+</li>
+<li><code>Flatten()</code>
+</li>
+<li><code>Dense(128, activation=&#x27;relu&#x27;)</code>
+</li>
+<li><code>Dense(10, activation=&#x27;softmax&#x27;)</code>
+</li>
+</ul>
+</li>
+<li>Compile and fit for 5 epochs; evaluate test accuracy.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/Keras-CNN.ipynb</code> – 22 cells with a complete CNN workflow.
+</li>
+<li><code>MLCourse/Keras.ipynb</code> – introductory Dense network for context.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li>Fashion‑MNIST (built‑in) or the GAN notebook’s dataset.
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Build the CNN model above, train for 3 epochs on Fashion‑MNIST, and report the test accuracy. Compare with a model that has only one Conv2D layer.</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> Which layer is typically placed after a Conv2D layer to reduce spatial dimensions?</p>
+<p>A) Dense</p>
+<p>B) Flatten</p>
+<p>C) MaxPooling2D</p>
+<p>D) Dropout</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: C</strong></div></details>
+<p><strong>Q2:</strong> The <code>activation=&#x27;relu&#x27;</code> after a Conv2D layer:</p>
+<p>A) Increases computational cost dramatically</p>
+<p>B) Introduces non‑linearity, enabling the network to learn complex patterns</p>
+<p>C) Reduces overfitting directly</p>
+<p>D) Changes the input image size</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>Conv2D learns filters that detect edges, textures, etc., at different positions.
+</li>
+<li>MaxPooling2D reduces overfitting and computational cost while keeping dominant features.
+</li>
+<li>Stack Conv → ReLU → Pool blocks hierarchically extract features from low‑level to high‑level.
+</li>
+<li>Transfer learning with ImageNet‑pretrained models can dramatically reduce training time.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="26">
+              
+              <fieldset class="quiz-question" data-answer="C">
+                <legend><span>01</span> Which layer is typically placed after a Conv2D layer to reduce spatial dimensions?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Dense</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Flatten</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>MaxPooling2D</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Dropout</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> The <code>activation=&#x27;relu&#x27;</code> after a Conv2D layer:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>Increases computational cost dramatically</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>Introduces non‑linearity, enabling the network to learn complex patterns</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>Reduces overfitting directly</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>Changes the input image size</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="25-intro-tf.htm"><span>Previous</span><strong>25 · Introduction to TensorFlow</strong></a><a class="chapter-nav next" href="27-keras-rnn.htm"><span>Next</span><strong>27 · Keras – RNNs</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

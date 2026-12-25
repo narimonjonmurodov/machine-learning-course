@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>K‑Fold Cross‑Validation · Model Fieldnotes</title>
+  <meta name="description" content="Evaluating model generalisation – K‑fold procedure, code, and interpretation.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="15">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 15 / 34</p>
+      <h1>K‑Fold Cross‑Validation</h1>
+      <p>Evaluating model generalisation – K‑fold procedure, code, and interpretation.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="15" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/KFoldCrossValidation.ipynb</code><span><a href="../MLCourse/KFoldCrossValidation.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/KFoldCrossValidation.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/LinearRegression.ipynb</code><span><a href="../MLCourse/LinearRegression.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/LinearRegression.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li class="resource-unavailable">A source asset was intentionally withheld from this public bundle.</li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 82‑86)</strong></p>
+<ul>
+<li><strong>K‑fold CV</strong> split the data into K equal parts (folds). K‑1 folds are used for training, the remaining fold for testing; this rotates so every fold serves as test set once.
+</li>
+<li><strong>Cross‑validated score</strong> is the average of the K test‑set metrics.
+</li>
+<li>Common choices: K = 5 or K = 10; leave‑one‑out (LOOCV) when n is very small.
+</li>
+<li>Why CV matters: gives a less biased estimate of test error than a single train/test split.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load <code>salary dataset (intentionally withheld)</code>.
+</li>
+<li>Use <code>sklearn.model_selection.cross_val_score</code> with a <code>LinearRegression</code> estimator and <code>scoring=&#x27;r2&#x27;</code>, with K = 5.
+</li>
+<li>Print the 5 R² scores and their mean/std.
+</li>
+<li>Repeat with K = 10 and compare the variance of the scores.
+</li>
+<li>Discuss: why does the mean stay roughly the same but the std differ?
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/KFoldCrossValidation.ipynb</code> – 15 cells with guided K‑fold exercises.
+</li>
+<li><code>MLCourse/LinearRegression.ipynb</code> – simple‑regression foundation.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>salary dataset (intentionally withheld)</code>
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Run <code>cross_val_score(LinearRegression(), X=subset_small, y=None, cv=10, scoring=&#x27;r2&#x27;)</code> on <code>salary dataset (intentionally withheld)</code>. Report the mean and standard deviation of the 10 R² scores.</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> In K‑fold cross‑validation with K=5, how many samples are used for training in each fold?</p>
+<p>A) 4/5 of the data</p>
+<p>B) 1/5 of the data</p>
+<p>C) All data</p>
+<p>D) Depends on the split method</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: A</strong></div></details>
+<p><strong>Q2:</strong> LOOCV is a special case of K‑fold CV where K equals:</p>
+<p>A) 2</p>
+<p>B) 5</p>
+<p>C) the number of samples n</p>
+<p>D) 10</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: C</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>K‑fold CV gives a less biased estimate of generalization error than a single train/test split.
+</li>
+<li>Typical K values are 5 or 10; LOOCV (K=n) is used when n is very small.
+</li>
+<li>The mean of the CV scores is your estimate of model performance; the std gives you an idea of stability.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="15">
+              
+              <fieldset class="quiz-question" data-answer="A">
+                <legend><span>01</span> In K‑fold cross‑validation with K=5, how many samples are used for training in each fold?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>4/5 of the data</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>1/5 of the data</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>All data</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Depends on the split method</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="C">
+                <legend><span>02</span> LOOCV is a special case of K‑fold CV where K equals:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>2</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>5</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>the number of samples n</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>10</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="14-multiple-regression.htm"><span>Previous</span><strong>14 · Multiple Regression</strong></a><a class="chapter-nav next" href="16-k-means-clustering.htm"><span>Next</span><strong>16 · K‑Means Clustering</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

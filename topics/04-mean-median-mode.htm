@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mean, Median &amp; Mode · Model Fieldnotes</title>
+  <meta name="description" content="Measures of central tendency – formulas, when to use each, and practice with NumPy/Pandas.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="4">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 04 / 34</p>
+      <h1>Mean, Median &amp; Mode</h1>
+      <p>Measures of central tendency – formulas, when to use each, and practice with NumPy/Pandas.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="4" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/MeanMedianMode.ipynb</code><span><a href="../MLCourse/MeanMedianMode.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/MeanMedianMode.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/Python101.ipynb</code><span><a href="../MLCourse/Python101.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/Python101.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/regression.txt</code><span><a href="../MLCourse/regression.txt" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/regression.txt" target="_blank" rel="noopener">View on GitHub</a></span></li><li class="resource-unavailable">A source asset was intentionally withheld from this public bundle.</li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 12‑13)</strong></p>
+<ul>
+<li><strong>Mean</strong> – arithmetic average; sensitive to outliers.
+</li>
+<li><strong>Median</strong> – middle value when sorted; robust to outliers.
+</li>
+<li><strong>Mode</strong> – most frequent value; useful for categorical data.
+</li>
+<li>Relationships: for symmetric distributions mean ≈ median ≈ mode; for skewed distributions they diverge.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load <code>salary dataset (intentionally withheld)</code> (tab‑separated) into a Pandas DataFrame.
+</li>
+<li>Compute the mean, median, and mode of the &quot;Experience&quot; column.
+</li>
+<li>Add a new column that flags whether a row&#x27;s experience is above or below the mean.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/MeanMedianMode.ipynb</code> – 18 cells with exercises on central tendency.
+</li>
+<li><code>MLCourse/Python101.ipynb</code> – early cells introduce NumPy mean/std.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>salary dataset (intentionally withheld)</code>
+</li>
+<li><code>MLCourse/regression.txt</code> (for later regression examples)
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Given the list <code>[4, 8, 6, 5, 3, 8, 9]</code>:</p>
+<ul>
+<li>Compute the mean, median, and mode manually (no Python required).
+</li>
+<li>Which measure is most affected if you change the <code>9</code> to <code>100</code>?
+</li>
+</ul>
+<p>*Answers: mean≈6.43, median=6, mode=8; mean is heavily affected by the outlier.*</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> Which measure of central tendency is <strong>robust</strong> to outliers?</p>
+<p>A) Mean</p>
+<p>B) Median</p>
+<p>C) Mode</p>
+<p>D) All of the above</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> The <strong>mode</strong> is most useful for which type of data?</p>
+<p>A) Continuous numeric</p>
+<p>B) Categorical</p>
+<p>C) Date/time</p>
+<p>D) All types</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>For symmetric distributions, mean ≈ median ≈ mode.
+</li>
+<li>Median is the go‑to measure when outliers are present.
+</li>
+<li>Mode is the only measure that can be used for nominal categorical data.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="4">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> Which measure of central tendency is <strong>robust</strong> to outliers?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Mean</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Median</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Mode</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>All of the above</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> The <strong>mode</strong> is most useful for which type of data?</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>Continuous numeric</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>Categorical</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>Date/time</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>All types</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="03-types-of-data.htm"><span>Previous</span><strong>03 · Types of Data</strong></a><a class="chapter-nav next" href="05-std-dev-variance.htm"><span>Next</span><strong>05 · Standard Deviation &amp; Variance</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Conditional Probability · Model Fieldnotes</title>
+  <meta name="description" content="P(A|B) notation, Bayes&#x27; rule, and exercise notebook with solutions.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="10">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 10 / 34</p>
+      <h1>Conditional Probability</h1>
+      <p>P(A|B) notation, Bayes&#x27; rule, and exercise notebook with solutions.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="10" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/ConditionalProbabilityExercise.ipynb</code><span><a href="../MLCourse/ConditionalProbabilityExercise.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/ConditionalProbabilityExercise.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/ConditionalProbabilitySolution.ipynb</code><span><a href="../MLCourse/ConditionalProbabilitySolution.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/ConditionalProbabilitySolution.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/NaiveBayes.ipynb</code><span><a href="../MLCourse/NaiveBayes.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/NaiveBayes.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li class="resource-unavailable">A source asset was intentionally withheld from this public bundle.</li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 47‑51)</strong></p>
+<ul>
+<li><strong>Conditional probability</strong> – P(A|B) = P(A∧B) / P(B), the probability of A given that B has occurred.
+</li>
+<li><strong>Multiplication rule</strong> – P(A∧B) = P(A|B) · P(B).
+</li>
+<li><strong>Bayes&#x27; Theorem</strong> – P(A|B) = P(B|A) · P(A) / P(B).
+</li>
+<li>Law of total probability used to compute P(B).
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Suppose P(Spam) = 0.2, P(Contains‑&quot;free&quot; | Spam) = 0.8, P(Contains‑&quot;free&quot; | ¬Spam) = 0.1. Use Bayes&#x27; rule to compute P(Spam | Contains‑&quot;free&quot;).
+</li>
+<li>Open <code>MLCourse/ConditionalProbabilityExercise.ipynb</code> and complete the exercise cells (they guide you through a email‑spam example).
+</li>
+<li>Check your answer against <code>MLCourse/ConditionalProbabilitySolution.ipynb</code>.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/ConditionalProbabilityExercise.ipynb</code> + <code>Solution.ipynb</code> – 22 + 9 cells.
+</li>
+<li><code>MLCourse/NaiveBayes.ipynb</code> – builds on conditional probability for classification.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li>The email spam corpus (<code>source corpus (intentionally withheld)</code> and <code>source corpus (intentionally withheld)</code>) is the real‑world data behind the exercise.
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Given: P(A) = 0.6, P(B) = 0.5, P(A∧B) = 0.3. Compute:</p>
+<ol>
+<li>P(A|B)
+</li>
+<li>P(B|A)
+</li>
+<li>P(¬A|B)
+</li>
+</ol>
+<p>*Answers: 1) 0.6, 2) 0.5, 3) 0.4*</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> P(A|B) is read as: &quot;the probability of A given that B has:&quot;</p>
+<p>A) Occurred</p>
+<p>B) Not occurred</p>
+<p>C) Been measured</p>
+<p>D) Been weighted</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: A</strong></div></details>
+<p><strong>Q2:</strong> Bayes&#x27; Theorem allows you to reverse conditional probabilities: compute P(A|B) from P(B|A), P(A), and:</p>
+<p>A) P(B|¬B)</p>
+<p>B) P(B)</p>
+<p>C) P(A∧B)</p>
+<p>D) P(¬A)</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>Conditional probability is the foundation of Naïve Bayes, diagnostic testing, and many A/B measurement tools.
+</li>
+<li>Always verify P(B) &gt; 0 before computing P(A|B).
+</li>
+<li>Bayes&#x27; Theorem updates beliefs with new evidence.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="10">
+              
+              <fieldset class="quiz-question" data-answer="A">
+                <legend><span>01</span> P(A|B) is read as: &quot;the probability of A given that B has:&quot;</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Occurred</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Not occurred</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Been measured</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Been weighted</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> Bayes&#x27; Theorem allows you to reverse conditional probabilities: compute P(A|B) from P(B|A), P(A), and:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>P(B|¬B)</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>P(B)</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>P(A∧B)</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>P(¬A)</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="09-covariance-correlation.htm"><span>Previous</span><strong>09 · Covariance &amp; Correlation</strong></a><a class="chapter-nav next" href="11-bayes-theorem.htm"><span>Next</span><strong>11 · Bayes’ Theorem</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

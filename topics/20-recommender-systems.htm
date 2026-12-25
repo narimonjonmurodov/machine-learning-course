@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Recommender Systems · Model Fieldnotes</title>
+  <meta name="description" content="User‑based and item‑based collaborative filtering, with MovieLens practice.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="20">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 20 / 34</p>
+      <h1>Recommender Systems</h1>
+      <p>User‑based and item‑based collaborative filtering, with MovieLens practice.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="20" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/ml-100k/u.data</code><span><a href="../MLCourse/ml-100k/u.data" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/ml-100k/u.data" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/ItemBasedCF.ipynb</code><span><a href="../MLCourse/ItemBasedCF.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/ItemBasedCF.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/SimilarMovies.ipynb</code><span><a href="../MLCourse/SimilarMovies.ipynb" download>Download notebook</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/SimilarMovies.ipynb" target="_blank" rel="noopener">View on GitHub</a></span></li><li><code>MLCourse/ml-100k/u.item</code><span><a href="../MLCourse/ml-100k/u.item" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/ml-100k/u.item" target="_blank" rel="noopener">View on GitHub</a></span></li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 122‑135)</strong></p>
+<ul>
+<li><strong>Collaborative filtering (CF)</strong> – recommendations based on similarity between users or items.
+</li>
+<li><strong>User‑based CF</strong>: find users similar to the active user, predict rating = weighted average of their ratings.
+</li>
+<li><strong>Item‑based CF</strong>: compute item‑item similarity; more stable because item similarities change slowly.
+</li>
+<li><strong>Similarity measures</strong>: Pearson correlation, Cosine similarity, adjusted cosine.
+</li>
+<li><strong>Sparsity</strong> – real‑world rating matrices are very sparse; techniques include bias terms (global, user, item).
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Load <code>MLCourse/ml-100k/u.data</code> (user‑movie ratings) and <code>ml-100k/u.item</code> (movie titles).
+</li>
+<li>Build a user‑item matrix (rows = users, columns = movies, values = ratings).
+</li>
+<li>Compute item‑item Pearson correlation using <code>pandas.DataFrame.corr(method=&#x27;pearson&#x27;)</code>.
+</li>
+<li>For a target user, find the K most similar items the user has rated, then predict the rating for an unrated item.
+</li>
+<li>Evaluate with RMSE on a held‑out set (you can use <code>surprise</code> library&#x27;s <code>accuracy.rmse</code>).
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/ItemBasedCF.ipynb</code> – 22 cells with guided item‑based CF.
+</li>
+<li><code>MLCourse/SimilarMovies.ipynb</code> – 25 cells that extend the approach to movie titles.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li><code>MLCourse/ml-100k/u.data</code>
+</li>
+<li><code>MLCourse/ml-100k/u.item</code>
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Build a user‑item matrix from <code>ml-100k/u.data</code>, compute item‑item correlation, and predict the rating User 1 would give Movie A (choose an unrated item based on similar items).</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> User‑based collaborative filtering predicts a rating by taking a weighted average of:</p>
+<p>A) All users&#x27; ratings for the same item</p>
+<p>B) Similar users&#x27; ratings for the same item</p>
+<p>C) The global mean rating only</p>
+<p>D) The item&#x27;s popularity rank</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<p><strong>Q2:</strong> Item‑based CF is often preferred over user‑based CF because:</p>
+<p>A) It is computationally faster</p>
+<p>B) Item similarities are more stable over time</p>
+<p>C) It requires less data</p>
+<p>D) Both B and C</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: D</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>CF finds patterns of ratings between users or items.
+</li>
+<li>Item‑based CF is generally more stable because item preferences change slower than user preferences.
+</li>
+<li>Sparsity is a major challenge; bias terms (global, user, item) help mitigate it.
+</li>
+<li>RMSE (root‑mean‑square error) is the standard evaluation metric for rating prediction.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="20">
+              
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>01</span> User‑based collaborative filtering predicts a rating by taking a weighted average of:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>All users&#x27; ratings for the same item</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Similar users&#x27; ratings for the same item</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>The global mean rating only</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>The item&#x27;s popularity rank</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="D">
+                <legend><span>02</span> Item‑based CF is often preferred over user‑based CF because:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>It is computationally faster</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>Item similarities are more stable over time</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>It requires less data</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>Both B and C</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="19-svm.htm"><span>Previous</span><strong>19 · Support Vector Machines</strong></a><a class="chapter-nav next" href="21-tf-idf.htm"><span>Next</span><strong>21 · TF‑IDF &amp; Information Retrieval</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>LLM Agents &amp; Multi‑Agent Patterns · Model Fieldnotes</title>
+  <meta name="description" content="Auto‑GPT‑style workflows, tool use, and coordination patterns.">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body data-base="../">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-inner"><a class="brand" href="../index.htm" aria-label="Model Fieldnotes home">
+      <img src="../assets/logo-mark.svg" alt="" width="40" height="40">
+      <span><strong>Model</strong> Fieldnotes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="../index.htm#roadmap">Roadmap</a>
+      <a href="../index.htm#progress">Progress</a>
+      <a href="../index.htm#about">About</a>
+      <a href="../MLCourseSlides.pdf" target="_blank" rel="noopener">445-page PDF</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span class="theme-icon" aria-hidden="true"></span>
+    </button></div></header>
+<main id="main">
+<article class="topic-page" data-topic="33">
+  <header class="topic-header">
+    <div>
+      <p class="eyebrow">Fieldnote 33 / 34</p>
+      <h1>LLM Agents &amp; Multi‑Agent Patterns</h1>
+      <p>Auto‑GPT‑style workflows, tool use, and coordination patterns.</p>
+    </div>
+    <button class="complete-button" type="button" data-progress-topic="33" aria-pressed="false">
+      <span aria-hidden="true"></span> Mark complete
+    </button>
+  </header>
+
+          <section class="lab-resources" aria-labelledby="lab-resources-title">
+            <h2 id="lab-resources-title">Practice materials</h2>
+            <p>Bundled files are linked directly. Download a notebook and open it with Jupyter, or view it in GitHub; run it locally with the course dependencies installed.</p>
+            <ul><li><code>MLCourse/GenAI/ResponsesFunctions.py</code><span><a href="../MLCourse/GenAI/ResponsesFunctions.py" target="_blank" rel="noopener">Open file</a><a href="https://github.com/narimonjonmurodov/machine-learning-course/blob/main/MLCourse/GenAI/ResponsesFunctions.py" target="_blank" rel="noopener">View on GitHub</a></span></li><li class="resource-unavailable">A source asset was intentionally withheld from this public bundle.</li></ul>
+          </section>
+  <div class="topic-layout">
+    <aside class="toc" aria-label="On this page"></aside>
+    <div class="topic-content">
+      <p><strong>Theory (Slides 416‑421)</strong></p>
+<ul>
+<li><strong>LLM Agent</strong> – an LLM that, in a loop, (1) observes the current state, (2) decides on an action (e.g., &quot;use a calculator&quot;, &quot;search the web&quot;, &quot;call a function&quot;), and (3) updates the state. The loop terminates when a &quot;stop&quot; action is selected.
+</li>
+<li><strong>ReAct pattern</strong> – Thought‑Action‑Observation cycle; combines reasoning (Thought) with concrete actions (Action) and observation feedback.
+</li>
+<li><strong>Tool‑use</strong> – predefined functions the LLM can call (e.g., <code>search</code>, <code>calc</code>, <code>db_query</code>). The model outputs a JSON‑style <code>tool_call</code> that your executor runs.
+</li>
+<li><strong>Multi‑agent coordination</strong> – several specialized agents (planner, executor, critic) communicating via a shared memory or message bus.
+</li>
+<li><strong>Common patterns</strong>: ReAct, CoT (Chain‑of‑Thought), Toolformer, AutoGPT.
+</li>
+</ul>
+<p><strong>What to do next</strong></p>
+<ol>
+<li>Import <code>langgraph</code> or use the <code>langchain</code> <code>AgentExecutor</code> with a set of tools (e.g., a calculator, a search tool).
+</li>
+<li>Define a simple tool: <code>def get_current_time(): return datetime.now().isoformat()</code>.
+</li>
+<li>Create an agent with <code>initialize_agent([tool], llm, agent=&quot;react&quot;, verbose=True)</code>.
+</li>
+<li>Run the agent with prompts like &quot;What is the weather in Paris?&quot; (if you add a weather tool) or &quot;Calculate 12 × √ 49 and tell me the result&quot;.
+</li>
+<li>Observe the Thought‑Action‑Observation trace in the logs.
+</li>
+</ol>
+<p><strong>Notebooks that reinforce this section</strong></p>
+<ul>
+<li><code>MLCourse/GenAI/Data_Agent.ipynb</code> – 36 cells building a data‑retrieval agent.
+</li>
+<li><code>MLCourse/GenAI/Data_Agent_SDK.ipynb</code> – 16 cells on the Agents SDK + Vector Stores.
+</li>
+<li><code>MLCourse/GenAI/ResponsesFunctions.py</code> – function‑calling demo.
+</li>
+</ul>
+<p><strong>Data files used</strong></p>
+<ul>
+<li>No fixed dataset; you’ll synthesise prompts and tool definitions.
+</li>
+</ul>
+<h2 id="quick-exercise">🛠 Quick Exercise</h2>
+<p>Set up a ReAct agent with a calculator tool and run it on: &quot;What is (15 + 27) × 3?&quot;. Observe the Thought‑Action‑Observation trace.</p>
+<h2 id="quick-quiz">📋 Quick Quiz</h2>
+<p><strong>Q1:</strong> In the ReAct pattern, the loop consists of:</p>
+<p>A) Think‑Act‑Observe</p>
+<p>B) Plan‑Execute‑Review</p>
+<p>C) Input‑Process‑Output</p>
+<p>D) Train‑Validate‑Deploy</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: A</strong></div></details>
+<p><strong>Q2:</strong> Tool‑use in LLM agents typically outputs:</p>
+<p>A) Plain text description</p>
+<p>B) JSON‑style <code>tool_call</code> with name and arguments</p>
+<p>C) A Python function definition</p>
+<p>D) A SQL query string</p>
+<details><summary>Click to reveal the answer</summary><div><strong>Answer: B</strong></div></details>
+<h2 id="key-takeaways">🔑 Key Takeaways</h2>
+<ul>
+<li>The ReAct pattern makes agent behaviour interpretable – you can read the &quot;Thought&quot; at each step.
+</li>
+<li>Tool‑use allows the LLM to call external functions (calculator, search, DB queries).
+</li>
+<li>Multi‑agent setups split responsibilities (planner, executor, critic) for complex tasks.
+</li>
+<li>Common patterns include ReAct, Chain‑of‑Thought, and AutoGPT‑style autonomous loops.
+</li>
+</ul>
+    </div>
+  </div>
+  
+          <section class="quiz-section" aria-labelledby="checkpoint-title">
+            <div class="section-heading">
+              <p class="eyebrow">Browser checkpoint</p>
+              <h2 id="checkpoint-title">Check your understanding</h2>
+            </div>
+            <form class="quiz" data-topic="33">
+              
+              <fieldset class="quiz-question" data-answer="A">
+                <legend><span>01</span> In the ReAct pattern, the loop consists of:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q1" value="A"><span><b>A</b>Think‑Act‑Observe</span></label><label><input type="radio" name="q1" value="B"><span><b>B</b>Plan‑Execute‑Review</span></label><label><input type="radio" name="q1" value="C"><span><b>C</b>Input‑Process‑Output</span></label><label><input type="radio" name="q1" value="D"><span><b>D</b>Train‑Validate‑Deploy</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="quiz-question" data-answer="B">
+                <legend><span>02</span> Tool‑use in LLM agents typically outputs:</legend>
+                <div class="quiz-options">
+                  <label><input type="radio" name="q2" value="A"><span><b>A</b>Plain text description</span></label><label><input type="radio" name="q2" value="B"><span><b>B</b>JSON‑style <code>tool_call</code> with name and arguments</span></label><label><input type="radio" name="q2" value="C"><span><b>C</b>A Python function definition</span></label><label><input type="radio" name="q2" value="D"><span><b>D</b>A SQL query string</span></label>
+                </div>
+              </fieldset>
+              <div class="quiz-actions">
+                <button class="button button-primary" type="submit">Check answers</button>
+                <button class="button button-secondary" type="reset">Reset</button>
+              </div>
+              <p class="quiz-result" role="status" aria-live="polite" aria-atomic="true"></p>
+            </form>
+          </section>
+  <nav class="chapter-navigation" aria-label="Chapter navigation"><a class="chapter-nav previous" href="32-rag.htm"><span>Previous</span><strong>32 · Retrieval‑Augmented Generation</strong></a><a class="chapter-nav next" href="34-ethics.htm"><span>Next</span><strong>34 · Ethics of Deep Learning</strong></a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div><strong>Model Fieldnotes</strong><span>Machine learning, written for close reading.</span></div>
+  <div><a href="../index.htm">Home</a><a href="../README.md">Repository guide</a></div>
+</footer>
+<script src="../app.js" defer></script>
+
+</body>
+</html>
